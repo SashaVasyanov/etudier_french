@@ -12,7 +12,7 @@ const MB = 1024 * 1024;
 const KB = 1024;
 const BUDGET = {
   appBundle: 200 * MB, // 0.14: ~110 MB of recorded neural speech for every word and sentence
-  images: 70 * MB, // 0.14.3: generated pictures replace the random Flickr photos (~2200 pictures)
+  images: 95 * MB, // 0.14.3: generated pictures instead of Flickr photos; +630 for the common words
   javascript: 1.6 * MB,
   largestChunk: 420 * KB,
   css: 220 * KB,
