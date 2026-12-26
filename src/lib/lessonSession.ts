@@ -1,4 +1,5 @@
 import type { AppStorage, ExerciseOutcome, LessonSession, StudyHistoryEntry } from '../types';
+import { updateLessonPace } from './lessonPlan';
 import { applyOutcomes, completeDailyLesson, getWordProgress, recordStudyHistory } from './storage';
 import { getTodayDateKey } from './utils';
 
@@ -44,14 +45,22 @@ export function finishLessonSession(
   outcomes: ExerciseOutcome[],
   knownWordIds: string[],
   now = new Date(),
-  options: { partial?: boolean } = {},
+  options: {
+    partial?: boolean;
+    /** Time spent on the tasks themselves, breaks left out. */
+    activeSeconds?: number;
+  } = {},
 ): AppStorage {
   if (storage.studyHistory.some((entry) => entry.sessionId === session.id && entry.language === storage.learningLanguage)) {
     return storage;
   }
   if (outcomes.length === 0 && knownWordIds.length === 0) return storage;
 
-  const updated = applyOutcomes(storage, outcomes, now);
+  const applied = applyOutcomes(storage, outcomes, now);
+  const pace = session.mode === 'default' && !options.partial && options.activeSeconds !== undefined
+    ? updateLessonPace(storage, session, options.activeSeconds)
+    : null;
+  const updated = pace ? { ...applied, lessonPace: { ...applied.lessonPace, [storage.learningLanguage]: pace } } : applied;
   const completedModules = session.modules.filter((module) => module.stepIds.length > 0);
   const completedAt = now.toISOString();
   const date = getTodayDateKey(now);
@@ -59,7 +68,7 @@ export function finishLessonSession(
   // A lesson left open for hours must not count the idle time as study time.
   // Flashcards produce no answers, so count their steps instead.
   const stepsDone = session.presentation === 'flashcards' ? session.steps.length : outcomes.length + knownWordIds.length;
-  const timeSpentSeconds = Math.min(elapsedSeconds, (stepsDone + 1) * MAX_SECONDS_PER_STEP);
+  const timeSpentSeconds = Math.min(elapsedSeconds, options.activeSeconds !== undefined ? Math.round(options.activeSeconds) : (stepsDone + 1) * MAX_SECONDS_PER_STEP);
   // A daily lesson belongs to the day it was started. One finished on a later
   // day (or abandoned and settled) keeps its answers but is not that day's
   // completed lesson.

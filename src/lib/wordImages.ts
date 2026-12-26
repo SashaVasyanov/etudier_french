@@ -442,6 +442,11 @@ const ILLUSTRATION_SHAPES: Record<string, IllustrationShape> = {
     primary: 'M168 67a22 22 0 1 0 0 44 22 22 0 0 0 0-44Zm-10 59 25-22 34 31-13 14-21-18-9 35 27 25-13 15-38-34-23 31-17-10 30-42 8-43-28 27-13-13 41-39Z',
     secondary: 'M91 220h150',
   },
+  /** No picture fits the word: a plain card says nothing rather than something wrong. */
+  neutral: {
+    primary: 'M100 92h120a18 18 0 0 1 18 18v80a18 18 0 0 1-18 18H100a18 18 0 0 1-18-18v-80a18 18 0 0 1 18-18Z',
+    secondary: 'M124 140a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm36 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm36 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z',
+  },
   star: {
     primary: 'm168 66 25 51 56 8-40 39 9 56-50-26-50 26 9-56-40-39 56-8 25-51Z',
     secondary: 'M168 101v70m-35-35h70',
@@ -578,7 +583,11 @@ export function getWordImageCategory(word: Word): IllustrationCategory {
 
 export function getWordIllustrationType(word: Word): string {
   const key = `${word.original} ${word.translation} ${word.tags.join(' ')}`.toLowerCase();
-  const matches = (values: string[]) => values.some((value) => key.includes(value));
+  // From the start of a word, short ones whole: «кот» is not in «который»,
+  // lion not in million.
+  const parts = key.split(/[^\p{L}]+/u).filter(Boolean);
+  const matches = (values: string[]) => values.some((value) =>
+    /[^\p{L}]/u.test(value) ? key.includes(value) : parts.some((part) => (value.length <= 4 ? part === value : part.startsWith(value))));
 
   if (matches(['chien', 'собак'])) return 'dog';
   if (matches(['chat', 'кот', 'кошка'])) return 'cat';
@@ -671,13 +680,9 @@ export function getWordIllustrationType(word: Word): string {
   if (category === 'travel') return 'map';
   if (category === 'home') return 'house';
 
-  if (word.part_of_speech === 'verb') return 'walk';
-  if (word.part_of_speech === 'pronoun') return 'person';
   if (word.part_of_speech === 'interjection' || word.part_of_speech === 'expression') return 'speech';
-  if (word.part_of_speech === 'adjective') return 'star';
-  if (word.part_of_speech === 'adverb' || word.part_of_speech === 'conjunction') return 'clock';
 
-  return 'idea';
+  return 'neutral';
 }
 
 export function createFallbackWordImage(

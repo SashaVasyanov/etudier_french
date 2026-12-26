@@ -48,6 +48,7 @@ export function MultipleChoiceExercise({
   const isSentenceAudio = exercise.type === 'audio_sentence_choice';
   const isArticle = exercise.type === 'article_choice';
   const isReading = exercise.type === 'kanji_reading_choice';
+  const isKanji = exercise.type === 'kanji_choice';
   const isDefinition = exercise.type === 'definition_choice';
   const copy = getExerciseCopy(exercise.type, word.language);
   const options = exercise.options;
@@ -60,7 +61,7 @@ export function MultipleChoiceExercise({
   }, [exercise.correctAnswer, hintsUsed, options]);
   const cardClassName = [
     'lesson-exercise-card',
-    isTranslationExercise ? 'lesson-image-choice-card' : '',
+    isTranslationExercise || isKanji ? 'lesson-image-choice-card' : '',
     isDefinition ? 'lesson-definition-card' : '',
     isOriginalExercise ? 'lesson-translation-choice-card' : '',
     isAudioExercise || isSentenceAudio ? 'lesson-audio-choice-card' : '',
@@ -124,7 +125,7 @@ export function MultipleChoiceExercise({
     };
   }, [isSubmitted, onNext]);
 
-  const showAnswerImage = isOriginalExercise || isTranslationExercise || isDefinition;
+  const showAnswerImage = isOriginalExercise || isTranslationExercise || isDefinition || isKanji;
 
   return (
     <LessonCard
@@ -176,6 +177,15 @@ export function MultipleChoiceExercise({
               subtitleClassName="lesson-prompt-copy"
             />
           ) : null}
+          {isKanji ? (
+            <CenteredWordBlock
+              title={exercise.prompt}
+              subtitle={copy.hint}
+              titleClassName={exercise.prompt === word.translation ? 'lesson-prompt-title lesson-translation' : 'lesson-prompt-title lesson-word-title'}
+              titleLang={exercise.prompt === word.translation ? undefined : 'ja'}
+              subtitleClassName="lesson-prompt-copy"
+            />
+          ) : null}
           {isSentenceAudio ? (
             <div className="audio-panel lesson-audio-panel">
               <button className="audio-round-button" type="button" onClick={onReplayAudio} title="Повторить фразу (R)" aria-label="Повторить фразу">
@@ -206,7 +216,7 @@ export function MultipleChoiceExercise({
           <div
             className={[
               'choice-list',
-              isTranslationExercise || isDefinition || isArticle || isReading ? 'lesson-choice-grid' : 'lesson-choice-stack',
+              isTranslationExercise || isDefinition || isArticle || isReading || isKanji ? 'lesson-choice-grid' : 'lesson-choice-stack',
             ]
               .filter(Boolean)
               .join(' ')}
@@ -234,7 +244,8 @@ export function MultipleChoiceExercise({
                   onClick={() => onSelect(option.label)}
                 >
                   {exercise.options!.length <= 9 ? <span className="choice-key" aria-hidden="true">{optionIndex + 1}</span> : null}
-                  <span lang={word.language === 'japanese' && (isTranslationExercise || isDefinition || isReading) ? 'ja' : isArticle || isDefinition ? 'fr' : undefined}>{option.label}</span>
+                  <span lang={word.language === 'japanese' && (isTranslationExercise || isDefinition || isReading || isKanji) ? 'ja' : isArticle || isDefinition ? 'fr' : undefined}>{option.label}</span>
+                  {isSubmitted && option.note ? <span className="choice-note">{option.note}</span> : null}
                 </LessonChoiceButton>
               );
             })}
@@ -244,7 +255,7 @@ export function MultipleChoiceExercise({
               <div>
                 <strong>
                   {selectedAnswer === exercise.correctAnswer ? (hintsUsed ? 'Верно, с подсказкой' : 'Верно') : (
-                    <>Правильный ответ: <span lang={word.language === 'japanese' && (isTranslationExercise || isDefinition) ? 'ja' : undefined}>{exercise.correctAnswer}</span></>
+                    <>Правильный ответ: <span lang={word.language === 'japanese' && (isTranslationExercise || isDefinition || isKanji) ? 'ja' : undefined}>{exercise.correctAnswer}</span></>
                   )}
                 </strong>
                 <AnswerWordDetails word={word} />

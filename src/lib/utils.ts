@@ -738,6 +738,9 @@ export const RU_ANSWERS = ['ответ', 'ответа', 'ответов'] as co
 export const RU_MISTAKES = ['ошибка', 'ошибки', 'ошибок'] as const;
 export const RU_MODULES = ['модуль', 'модуля', 'модулей'] as const;
 export const RU_PACKS = ['пак', 'пака', 'паков'] as const;
+export const RU_MINUTES = ['минута', 'минуты', 'минут'] as const;
+export const RU_TASKS = ['задание', 'задания', 'заданий'] as const;
+export const RU_NEW_WORDS = ['новое слово', 'новых слова', 'новых слов'] as const;
 export const RU_REVIEWS = ['повторение', 'повторения', 'повторений'] as const;
 
 
@@ -824,6 +827,37 @@ export function diffAnswer(userAnswer: string, correctAnswer: string): { user: D
     return segments;
   };
   return { user: group(a, userMarks), correct: group(b, correctMarks) };
+}
+
+const ROMAJI_SPELLINGS: Array<[RegExp, string, string]> = [
+  [/cch/g, 'tch', 'cch'],
+  [/sy(?=[auo])/g, 'sh', 'sy'], [/ty(?=[auo])/g, 'ch', 'ty'], [/(?:zy|jy)(?=[auo])/g, 'j', 'zy'],
+  [/si/g, 'shi', 'si'], [/ti/g, 'chi', 'ti'], [/tu/g, 'tsu', 'tu'], [/zi|di/g, 'ji', 'di'], [/du/g, 'zu', 'du'],
+  [/(?<![sc])hu/g, 'fu', 'hu'], [/m(?=[bp])/g, 'n', 'mb'],
+];
+
+/**
+ * What to compare a mistaken Japanese answer with, letter by letter: romaji
+ * with romaji, kana with kana. Other accepted spellings (si, tu, ō) are first
+ * brought to the one shown, so that only real mistakes are marked.
+ */
+export function getJapaneseAnswerComparison(userAnswer: string, kana: string | null, romaji: string | null): { typed: string; expected: string; script: 'romaji' | 'kana' } | null {
+  const value = userAnswer.normalize('NFKC').trim();
+  if (romaji && /^[a-z\u00c0-\u024f\s'’-]+$/i.test(value)) {
+    const expected = normalizeJapaneseRomaji(romaji);
+    const typed = ROMAJI_SPELLINGS.reduce(
+      // パーティー is «paatii»: a spelling the answer itself has is left alone.
+      (text, [pattern, replacement, spelling]) => (expected.includes(spelling) ? text : text.replace(pattern, replacement)),
+      normalizeJapaneseRomaji(value),
+    );
+    return typed && typed !== expected ? { typed, expected, script: 'romaji' } : null;
+  }
+  const typed = katakanaToHiragana(value.replace(/\s+/g, ''));
+  if (kana && /^[\u3041-\u3096ー]+$/.test(typed)) {
+    const expected = katakanaToHiragana(kana);
+    return typed !== expected ? { typed, expected, script: 'kana' } : null;
+  }
+  return null;
 }
 
 /** The word without a leading French article, as written (for display). */

@@ -1,5 +1,6 @@
 import { FRENCH_H_ASPIRE, FRENCH_NOUN_GENDERS } from '../data/frenchNounGenders';
-import type { ExerciseType, LearningLanguage, Word, WordExample, WordFrequency } from '../types';
+import type { ExerciseType, LearningLanguage, PhraseTile, Word, WordExample, WordFrequency } from '../types';
+import { kanaToRomaji } from './utils';
 
 const PART_OF_SPEECH_LABELS: Record<string, string> = {
   noun: 'существительное',
@@ -291,6 +292,32 @@ export function getJapaneseHiraganaReading(word: Word): string | null {
     .join('');
 }
 
+/** Romaji of a Japanese word: as stored («[たべる · taberu]»), else spelled from its kana. */
+export function getJapaneseRomaji(word: Word): string | null {
+  if (word.language !== 'japanese') {
+    return null;
+  }
+
+  const stored = (word.transcription ?? '').replace(/^\[|]$/g, '').split('·')[1]?.trim();
+  if (stored && /[a-z]/i.test(stored)) {
+    return stored;
+  }
+
+  // Imported and custom words may have no transcription, or kana only.
+  const kana = getJapaneseHiraganaReading(word) ?? word.original;
+  return containsJapaneseKanji(kana) ? null : kanaToRomaji(kana) || null;
+}
+
+// Particles are written with one kana and said with another.
+const PARTICLE_ROMAJI: Record<string, string> = { は: 'wa', には: 'ni wa', では: 'de wa', とは: 'to wa', へ: 'e', へは: 'e wa', からは: 'kara wa', までは: 'made wa', を: 'o', へも: 'e mo' };
+
+/** Romaji of a phrase, tile by tile: «watashi wa hon o yomimasu». */
+export function getPhraseRomaji(tiles: PhraseTile[]): string {
+  return tiles
+    .map((tile) => PARTICLE_ROMAJI[tile.text] ?? kanaToRomaji(tile.reading.replace(/では(?=あり|な)/g, 'でわ')))
+    .join(' ');
+}
+
 export function getJapaneseExampleReading(word: Word): string | null {
   if (word.language !== 'japanese') {
     return null;
@@ -443,7 +470,9 @@ export function getExerciseCopy(
       return {
         eyebrow: 'Фраза целиком',
         title: 'Соберите фразу',
-        hint: 'Нажимайте на слова по порядку — или цифры на клавиатуре.',
+        hint: language === 'japanese'
+          ? 'Нажимайте на слова и частицы по порядку — или цифры на клавиатуре.'
+          : 'Нажимайте на слова по порядку — или цифры на клавиатуре.',
       };
     case 'audio_sentence_choice':
       return {
@@ -468,6 +497,12 @@ export function getExerciseCopy(
         eyebrow: 'Чтение кандзи',
         title: 'Как это читается?',
         hint: 'Выберите чтение слова.',
+      };
+    case 'kanji_choice':
+      return {
+        eyebrow: 'Выбор кандзи',
+        title: 'Как это пишется?',
+        hint: 'Выберите, какими кандзи пишется это слово.',
       };
     case 'memory_check':
       return {

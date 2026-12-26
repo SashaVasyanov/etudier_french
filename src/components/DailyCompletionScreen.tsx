@@ -47,7 +47,7 @@ export function DailyCompletionScreen({
           <StatCard label="Ответов" value={completion?.totalAnswers ?? 0} hint="Всего попыток" />
           <StatCard label="Точность" value={completion ? `${percentage(completion.correctAnswers, completion.totalAnswers)}%` : '0%'} hint="По всем упражнениям" />
           <StatCard label="Сложные слова" value={difficultCount} hint="Можно повторить отдельно" />
-          <StatCard label="Время" value={formatDurationLabel(completion?.timeSpentSeconds ?? 0)} hint="С момента старта занятия" />
+          <StatCard label="Время" value={formatDurationLabel(completion?.timeSpentSeconds ?? 0)} hint="Без перерывов" />
         </div>
       </AppCard>
 

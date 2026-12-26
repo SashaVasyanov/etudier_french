@@ -197,9 +197,8 @@ describe('lesson size preferences', () => {
   it('keeps duration and word target consistent in both directions', () => {
     const base = storage();
     expect(setLessonDurationPreference(base, 10).lessonWordTarget).toBe(10);
-    expect(setLessonWordTargetPreference(base, 50).lessonDurationMinutes).toBe(30);
-    expect(setLessonWordTargetPreference(base, 15).lessonDurationMinutes).toBe(10);
-    expect(setLessonWordTargetPreference(base, 25).lessonDurationMinutes).toBe(20);
+    // New words a day are set on their own: the chosen minutes stay.
+    expect(setLessonWordTargetPreference(base, 50)).toMatchObject({ lessonWordTarget: 50, lessonDurationMinutes: base.lessonDurationMinutes });
   });
 });
 

@@ -6,6 +6,7 @@ import { JapaneseSentence } from './JapaneseSentence';
 import { ReportIssueButton } from './ReportIssue';
 import { WordExamplesList } from './WordExamplesList';
 import { WordFrequencyBadge } from './WordFrequencyBadge';
+import { WordMemoryAid } from './WordMemoryAid';
 
 interface WordDetailsPanelProps {
   word: Word;
@@ -78,6 +79,7 @@ export function WordDetailsPanel({ word, progress }: WordDetailsPanelProps) {
         <span className="eyebrow">{word.examples && word.examples.length > 1 ? 'Примеры' : getWordExampleLabel(word)}</span>
         <WordExamplesList word={word} />
       </div>
+      <WordMemoryAid word={word} always />
       {showImageCredit ? (
         <div className="flashcard-meta-item image-credit-panel">
           <span className="eyebrow">Изображение</span>

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { getTodayDateKey, countRu, RU_ANSWERS, RU_DAYS, RU_PACKS, RU_REVIEWS, RU_WORDS } from '../lib/utils';
+import { getTodayDateKey, countRu, RU_ANSWERS, RU_DAYS, RU_MINUTES, RU_NEW_WORDS, RU_PACKS, RU_REVIEWS, RU_TASKS, RU_WORDS } from '../lib/utils';
 import { getCurrentStreakDays } from '../lib/storage';
 import type { DailyBalance } from '../lib/exercises';
 import type { ReadingSentence } from '../lib/reading';
 import { SentenceAudioButton } from './SentenceAudioButton';
 import { getPackCompletionRatio } from '../lib/packs';
-import { getCurrentLevel, getLevelProgress, getMemoryMilestone, isInMemory } from '../lib/milestones';
+import { getCurrentLevel, getKnownTextShare, getLevelProgress, getMemoryMilestone, isInMemory } from '../lib/milestones';
 import { getLessonProgress } from '../lib/lessonSession';
 import { getAnswerAccuracy, summarizeWordStatuses } from '../lib/studyMetrics';
 import type { LessonDraft } from '../lib/lessonDraft';
@@ -14,7 +14,6 @@ import type {
   DailyLessonRecord,
   LearningLanguage,
   LessonDurationMinutes,
-  LessonWordTarget,
   Word,
   WordPack,
   WordProgress,
@@ -32,13 +31,14 @@ interface HomeDashboardProps {
   learningLanguage: LearningLanguage;
   lessonDurationEnabled: boolean;
   lessonDurationMinutes: LessonDurationMinutes;
-  lessonWordTarget: LessonWordTarget;
   lessonSourcePackId: string | null;
   dailyCompletion: DailyLessonRecord | null;
   onStartLesson: () => void;
   onStartExtraLesson: () => void;
   onStartQuickReview: () => void;
   dailyBalance: DailyBalance;
+  /** How long today's lesson should take; null without a length limit. */
+  dailyMinutes: number | null;
   onStartFlashcards: () => void;
   onLessonDurationChange: (value: LessonDurationMinutes) => void;
   onOpenStatistics: () => void;
@@ -72,13 +72,13 @@ export function HomeDashboard({
   learningLanguage,
   lessonDurationEnabled,
   lessonDurationMinutes,
-  lessonWordTarget,
   lessonSourcePackId,
   dailyCompletion,
   onStartLesson,
   onStartExtraLesson,
   onStartQuickReview,
   dailyBalance,
+  dailyMinutes,
   onStartFlashcards,
   onLessonDurationChange,
   onOpenStatistics,
@@ -111,14 +111,19 @@ export function HomeDashboard({
   );
   const levels = useMemo(() => getLevelProgress(totalWords, storage), [totalWords, storage]);
   const currentLevel = getCurrentLevel(levels);
+  const knownShare = useMemo(() => getKnownTextShare(totalWords, storage), [totalWords, storage]);
   const milestone = getMemoryMilestone(progressList.filter((progress) => isInMemory(progress)).length);
   const isDailyComplete = Boolean(dailyCompletion);
   const draftProgress = dailyDraft ? getLessonProgress(dailyDraft.session, dailyDraft.stepIndex) : null;
   const completedModuleCount = dailyCompletion?.completedModules ?? draftProgress?.completedModules ?? 0;
   const currentStreak = getCurrentStreakDays(storage);
-  const durationMeta = lessonDurationEnabled
-    ? `${lessonDurationMinutes} минут · до ${lessonWordTarget} слов`
-    : 'В своём темпе · без лимита';
+  // What the lesson will be like: its size is fitted to the minutes by the pace.
+  const { plan } = dailyBalance;
+  const durationMeta = !lessonDurationEnabled
+    ? 'В своём темпе · без лимита'
+    : plan && plan.steps > 0 && dailyMinutes !== null
+      ? [`≈ ${countRu(dailyMinutes, RU_MINUTES)}`, countRu(plan.steps, RU_TASKS), ...(plan.newWords > 0 ? [countRu(plan.newWords, RU_NEW_WORDS)] : [])].join(' · ')
+      : countRu(lessonDurationMinutes, RU_MINUTES);
   const packCompletion = activePack ? getPackCompletionRatio(activePack, storage) : 0;
   const difficultCount = wordStats.difficult;
   const learningLanguageLabel = learningLanguage === 'japanese' ? 'Японский' : 'Французский';
@@ -229,6 +234,12 @@ export function HomeDashboard({
               ? `До отметки ${milestone.next} — ещё ${countRu(milestone.next - milestone.count, RU_WORDS)}${milestone.reached ? ` · ${milestone.reached} уже позади` : ''}`
               : 'Все отметки пройдены — дальше только вперёд.'}
           </p>
+          {knownShare !== null && milestone.count > 0 ? (
+            <p className="known-share">
+              <strong>{knownShare < 0.01 ? 'меньше 1%' : `≈ ${Math.round(knownShare * 100)}%`}</strong>
+              {learningLanguage === 'japanese' ? ' слов в обычном тексте вам уже знакомы (без частиц и окончаний)' : ' слов в обычном тексте вам уже знакомы'}
+            </p>
+          ) : null}
           <div className="progress-bento-stats">
             {currentLevel ? (
               <span title="Слова уровня, которые вы вспомнили на повторении">

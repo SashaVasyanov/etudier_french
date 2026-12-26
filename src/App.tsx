@@ -14,7 +14,7 @@ import { MultipleChoiceExercise } from './components/MultipleChoiceExercise';
 import { LetterAssemblyExercise } from './components/LetterAssemblyExercise';
 import { getLessonPoolWords, getStarterPacks, loadWords } from './data/words';
 import { playTextAudio, playWordAudio, preloadSpeech, setSpeechPreferences, stopAudio } from './lib/audio';
-import { createFlashcardSession, createLessonSession, getDailyBalance, LISTENING_TITLE, pickPracticeWords, QUICK_REVIEW_TITLE, scheduleExerciseRetry } from './lib/exercises';
+import { createFlashcardSession, createLessonSession, getDailyBalance, isAcceptedAnswer, LISTENING_TITLE, pickPracticeWords, QUICK_REVIEW_TITLE, scheduleExerciseRetry } from './lib/exercises';
 import { getPhraseOfTheDay } from './lib/reading';
 import { getNextReminderAt, getReminderText, scheduleReminder, setDockBadge } from './lib/desktop';
 import { setReadingPreferences } from './lib/readingPrefs';
@@ -24,6 +24,7 @@ import {
 } from './lib/languages';
 import { canonicalizePackWords, derivePackStatus, getActiveWords, getEnabledPackIds } from './lib/packs';
 import { finishLessonSession, getLessonProgress, removeUpcomingWord } from './lib/lessonSession';
+import { getLessonStepBudget, MAX_ACTIVE_MS_PER_STEP, stepsToMinutes } from './lib/lessonPlan';
 import { isSessionFromAnotherDay, loadLessonDraft, saveLessonDraft, type LessonDraft } from './lib/lessonDraft';
 import {
   addCustomPack,
@@ -60,8 +61,12 @@ import {
   updateProfileName,
   reportContentIssue,
   removeContentReport,
+  isTroubleWord,
+  recordMiniTextResult,
+  setWordNote,
 } from './lib/storage';
 import { ReportContext } from './components/ReportIssue';
+import { WordMemoryAidContext } from './components/WordMemoryAid';
 import { parseImportedPack } from './lib/importPacks';
 import { checkDictation, getTodayDateKey, isAnswerMatch, isFrenchNearMiss, isJapaneseReadingMatch, setDayStartHour } from './lib/utils';
 import type {
@@ -108,6 +113,29 @@ type Screen =
 const LATE_FINISH_NOTICE = 'Урок был начат в предыдущий день: ответы сохранены, а сегодняшний урок ещё впереди.';
 const STALE_DRAFT_NOTICE = 'Урок прошлого дня остался незавершённым: ваши ответы сохранены. Сегодня начинается новый урок.';
 
+interface LessonTime {
+  sessionId: string | null;
+  /** Finished steps; undefined when a part of the lesson was not measured. */
+  ms: number | undefined;
+  /** When the current step came on screen; null while the lesson is not shown. */
+  since: number | null;
+}
+
+/** A draft saved by an older version has no time: its lesson is not measured. */
+function timeOfDraft(draft: LessonDraft): LessonTime {
+  return { sessionId: draft.session.id, ms: draft.activeMs ?? (draft.stepIndex === 0 ? 0 : undefined), since: null };
+}
+
+function getActiveMs(time: LessonTime): number | undefined {
+  if (time.ms === undefined) return undefined;
+  return time.ms + (time.since === null ? 0 : Math.min(MAX_ACTIVE_MS_PER_STEP, Math.max(0, Date.now() - time.since)));
+}
+
+function getActiveSeconds(time: LessonTime, sessionId: string): number | undefined {
+  const ms = time.sessionId === sessionId ? getActiveMs(time) : undefined;
+  return ms === undefined ? undefined : ms / 1000;
+}
+
 interface PreparedDailyDraft {
   storage: AppStorage;
   draft: LessonDraft | null;
@@ -128,7 +156,8 @@ function settleStaleDailyDraft(currentStorage: AppStorage, language: LearningLan
   const answeredAt = new Date(draft.updatedAt ?? draft.session.startedAt);
   const settled = finishLessonSession(
     { ...currentStorage, learningLanguage: language },
-    draft.session, draft.outcomes, draft.knownWordIds, answeredAt, { partial: true },
+    draft.session, draft.outcomes, draft.knownWordIds, answeredAt,
+    { partial: true, activeSeconds: draft.activeMs === undefined ? undefined : draft.activeMs / 1000 },
   );
   const nextStorage = { ...settled, learningLanguage: currentStorage.learningLanguage };
   if (saveStorage(nextStorage).ok) saveLessonDraft(language, null);
@@ -284,15 +313,29 @@ function App() {
       storage.lessonDurationMinutes,
       storage.lessonWordTarget,
       !storage.lessonDurationEnabled,
+      getLessonStepBudget(storage),
+      selectedLessonSourceWords ? new Set(lessonPoolWords.map((word) => word.id)) : null,
     ),
-    [dailyLessonWords, storage],
+    [dailyLessonWords, lessonPoolWords, selectedLessonSourceWords, storage],
   );
   const currentStep = session?.steps[stepIndex] ?? null;
   // When the current task appeared: the time to answer feeds the grade.
   const stepShownAtRef = useRef(Date.now());
+  // Time spent on the tasks of the running lesson, breaks left out: it sets how
+  // many tasks the next lessons get for the chosen minutes (see lessonPlan).
+  const lessonTimeRef = useRef<LessonTime>(initialDraft ? timeOfDraft(initialDraft) : { sessionId: null, ms: 0, since: null });
+  const sessionId = session?.id ?? null;
+  const currentStepId = currentStep?.id ?? null;
   useEffect(() => {
     stepShownAtRef.current = Date.now();
-  }, [currentStep?.id, screen]);
+    const time = lessonTimeRef.current;
+    if (screen !== 'lesson' || !currentStepId || time.sessionId !== sessionId) return;
+    time.since = Date.now();
+    return () => {
+      time.ms = getActiveMs(time);
+      time.since = null;
+    };
+  }, [currentStepId, screen, sessionId]);
   const currentExercise = currentStep?.kind === 'exercise' ? currentStep.exercise : null;
   const currentWord = currentStep ? wordsById.get(currentStep.wordId) ?? null : null;
   const dailyCompletion = getCompletedDailyLesson(storage, today);
@@ -315,6 +358,17 @@ function App() {
       isReported: (wordId: string) => reportedWordIds.has(wordId),
     }),
     [reportedWordIds],
+  );
+  const memoryAidContextValue = useMemo(
+    () => ({
+      getNote: (wordId: string) => storage.wordNotes?.[wordId] ?? '',
+      setNote: (wordId: string, note: string) => setStorage((currentStorage) => setWordNote(currentStorage, wordId, note)),
+      getTrouble: (wordId: string) => {
+        const progress = storage.progressByWordId[wordId];
+        return progress && isTroubleWord(progress) ? progress.lapses ?? 0 : 0;
+      },
+    }),
+    [storage.progressByWordId, storage.wordNotes],
   );
   const autoplayEnabled = comfort.autoplay;
   // Read by the components that print Japanese readings, during this render.
@@ -356,7 +410,7 @@ function App() {
 
   useEffect(() => {
     if (session?.mode !== 'default') return;
-    const draft = { session, stepIndex, outcomes, knownWordIds, selectedAnswer, typedAnswer, isSubmitted, updatedAt: new Date().toISOString() };
+    const draft = { session, stepIndex, outcomes, knownWordIds, selectedAnswer, typedAnswer, isSubmitted, updatedAt: new Date().toISOString(), activeMs: getActiveMs(lessonTimeRef.current) };
     dailyDraftRef.current = draft;
     if (!storageError?.blocksSave && !saveLessonDraft(storage.learningLanguage, draft)) {
       setLessonNotice('Не удалось сохранить незавершённый урок. Не закрывайте приложение до завершения занятия.');
@@ -569,7 +623,9 @@ function App() {
   // is replaced or the app closes, its answers are committed instead of lost.
   function withUnfinishedPractice(currentStorage: AppStorage): AppStorage {
     if (!session || session.mode === 'default' || (outcomes.length === 0 && knownWordIds.length === 0)) return currentStorage;
-    return finishLessonSession(currentStorage, session, outcomes, knownWordIds, new Date(), { partial: true });
+    return finishLessonSession(currentStorage, session, outcomes, knownWordIds, new Date(), {
+      partial: true, activeSeconds: getActiveSeconds(lessonTimeRef.current, session.id),
+    });
   }
   function commitUnfinishedPractice() {
     // Synchronous on purpose: callers may go on to finishLesson(), which saves
@@ -602,6 +658,9 @@ function App() {
     if (nextIndex >= nextSession.steps.length && !draft.isSubmitted) {
       finishLesson(nextSession, draft.outcomes, draft.knownWordIds);
       return true;
+    }
+    if (lessonTimeRef.current.sessionId !== nextSession.id) {
+      lessonTimeRef.current = timeOfDraft(draft);
     }
     setSession(nextSession);
     setStepIndex(draft.stepIndex);
@@ -683,6 +742,7 @@ function App() {
       durationMinutes: currentStorage.lessonDurationMinutes,
       wordTarget: currentStorage.lessonWordTarget,
       useFullPool: !currentStorage.lessonDurationEnabled,
+      stepBudget: getLessonStepBudget(currentStorage),
       wordIds: options?.wordIds,
       newWordIds: mode === 'default' && selectedLessonSourceWords ? lessonPoolWords.map((word) => word.id) : undefined,
       activePackIds,
@@ -709,6 +769,7 @@ function App() {
     if (sourcePackId) setStorage((current) => addWordPack(current, sourcePackId));
     nextSession.activePackIds = [...new Set(nextSession.sourceWordIds.flatMap((id) => wordsById.get(id)?.packIds ?? []))]
       .filter((id) => enabledPackIds.includes(id) || id === sourcePackId);
+    lessonTimeRef.current = { sessionId: nextSession.id, ms: 0, since: null };
     setSession(nextSession);
     setOutcomes([]);
     setKnownWordIds([]);
@@ -762,6 +823,7 @@ function App() {
     if (sourcePackId) setStorage((current) => addWordPack(current, sourcePackId));
     nextSession.activePackIds = [...new Set(nextSession.sourceWordIds.flatMap((id) => wordsById.get(id)?.packIds ?? []))]
       .filter((id) => enabledPackIds.includes(id) || id === sourcePackId);
+    lessonTimeRef.current = { sessionId: nextSession.id, ms: 0, since: null };
     setSession(nextSession);
     setOutcomes([]);
     setKnownWordIds([]);
@@ -788,7 +850,7 @@ function App() {
         ? isJapaneseReadingMatch(answer, currentExercise.correctAnswer, currentWord ?? undefined)
         : isWordInputExercise
           ? isAnswerMatch(answer, currentExercise.correctAnswer, currentWord?.language ?? 'french', currentWord ?? undefined)
-          : answer === currentExercise.correctAnswer;
+          : isAcceptedAnswer(currentExercise, answer);
     // A one-letter typo in a longer French word counts, as «почти верно».
     const nearMiss = dictation === 'near' || (
       !isExactMatch &&
@@ -816,25 +878,21 @@ function App() {
     if (!isCorrect && session && currentWord) {
       setSession((currentSession) =>
         currentSession
-          ? scheduleExerciseRetry(currentSession, stepIndex, currentExercise, currentWord)
+          ? scheduleExerciseRetry(currentSession, stepIndex, currentExercise, currentWord, words)
           : currentSession,
       );
     }
-
-    const selectedOptionWordId = currentExercise.options?.find((option) => option.label === answer)?.id;
-    const selectedOriginalWord =
-      (currentExercise.type === 'translation_to_original_choice' || currentExercise.type === 'definition_choice') && selectedOptionWordId
-        ? wordsById.get(selectedOptionWordId) ?? null
-        : null;
-    const resultAudioWord = selectedOriginalWord ?? currentWord;
 
     // With autoplay off, sound plays only on request (R or the speaker buttons).
     if (!autoplayEnabled) return;
     if (currentWord && (currentExercise.type === 'sentence_order' || currentExercise.type === 'audio_sentence_choice' || currentExercise.type === 'sentence_dictation')) {
       // The whole sentence was the task: hear it again, not the single word.
-      void playTextAudio(currentWord.example_original, currentWord.language);
-    } else if (resultAudioWord) {
-      void playWordAudio(resultAudioWord, { force: true });
+      const sentence = currentExercise.type === 'sentence_order' && currentExercise.context ? currentExercise.context : currentWord.example_original;
+      void playTextAudio(sentence, currentWord.language);
+    } else if (currentWord) {
+      // Always the right answer, never the wrong option that was picked: what
+      // is heard next to «Правильный ответ» must be that answer.
+      void playWordAudio(currentWord, { force: true });
     }
   }
 
@@ -843,7 +901,10 @@ function App() {
     lessonOutcomes = outcomes,
     manuallyKnownWordIds = knownWordIds,
   ) {
-    const nextStorage = finishLessonSession(storageRef.current, activeSession, lessonOutcomes, manuallyKnownWordIds);
+    const nextStorage = finishLessonSession(
+      storageRef.current, activeSession, lessonOutcomes, manuallyKnownWordIds, new Date(),
+      { activeSeconds: getActiveSeconds(lessonTimeRef.current, activeSession.id) },
+    );
     storageRef.current = nextStorage;
     setStorage(nextStorage);
     const saved = !storageErrorRef.current?.blocksSave ? saveStorage(nextStorage) : null;
@@ -1073,6 +1134,7 @@ function App() {
 
   return (
     <ReportContext.Provider value={reportContextValue}>
+    <WordMemoryAidContext.Provider value={memoryAidContextValue}>
     <AppShell>
       <div className={screen === 'lesson' ? 'desktop-app-layout lesson-desktop-layout' : 'desktop-app-layout'}>
         <AppNavigation
@@ -1125,7 +1187,6 @@ function App() {
             learningLanguage={storage.learningLanguage}
             lessonDurationEnabled={storage.lessonDurationEnabled}
             lessonDurationMinutes={storage.lessonDurationMinutes}
-            lessonWordTarget={storage.lessonWordTarget}
             lessonSourcePackId={storage.lessonSourcePackId}
             dailyCompletion={dailyCompletion}
             packs={packs}
@@ -1133,6 +1194,7 @@ function App() {
             onStartExtraLesson={() => startLesson('extra')}
             onStartQuickReview={() => startLesson('extra', { quick: true })}
             dailyBalance={dailyBalance}
+            dailyMinutes={dailyBalance.plan ? stepsToMinutes(dailyBalance.plan.steps, storage) : null}
             onStartFlashcards={() => startFlashcards('extra')}
             onLessonDurationChange={(value) => {
               setStorage((currentStorage) => setLessonDurationPreference(currentStorage, value));
@@ -1585,7 +1647,13 @@ function App() {
             />
           ) : null}
           {screen === 'reading' ? (
-            <ReadingScreen words={availableWords} dictionaryWords={words} storage={storage} onClose={() => setScreen('home')} />
+            <ReadingScreen
+              words={availableWords}
+              dictionaryWords={words}
+              storage={storage}
+              onQuizResult={(textId, correct, total) => setStorage((currentStorage) => recordMiniTextResult(currentStorage, textId, correct, total))}
+              onClose={() => setScreen('home')}
+            />
           ) : null}
           {screen === 'radicals' && storage.learningLanguage === 'japanese' ? (
             <KanjiRadicalsScreen
@@ -1599,6 +1667,7 @@ function App() {
         </main>
       </div>
     </AppShell>
+    </WordMemoryAidContext.Provider>
     </ReportContext.Provider>
   );
 }

@@ -1,6 +1,7 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import type { Word } from '../types';
 import { createFallbackWordImage } from '../lib/wordImages';
+import { useWordPicture } from '../lib/wordPictures';
 
 interface WordImageProps {
   word: Word;
@@ -9,6 +10,7 @@ interface WordImageProps {
 }
 
 export const WordImage = memo(function WordImage({ word, size = 'medium', className = '' }: WordImageProps) {
+  const ownPicture = useWordPicture(word.id);
   const fallback = useMemo(() => {
     const semanticFallback = createFallbackWordImage(word);
 
@@ -20,7 +22,7 @@ export const WordImage = memo(function WordImage({ word, size = 'medium', classN
         }
       : semanticFallback;
   }, [word]);
-  const primarySrc = word.imagePath || word.imageUrl || fallback.src;
+  const primarySrc = ownPicture || word.imagePath || word.imageUrl || fallback.src;
   const srcWithVersion =
     primarySrc.startsWith('/generated-word-images/')
       ? `${primarySrc}${primarySrc.includes('?') ? '&' : '?'}v=${encodeURIComponent(word.imageSource ?? word.id)}`

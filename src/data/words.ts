@@ -1,6 +1,7 @@
 import { getPackWords, STARTER_PACKS } from './wordPacks';
 import { applyJapaneseReviewFix, isExcludedByReview } from './japaneseReviewFixes';
-import type { JlptLevel, LearningLanguage, Word, WordExample, WordFrequency, WordLevel, WordPack } from '../types';
+import type { EverydaySeed } from './japaneseEveryday';
+import type { JlptLevel, LearningLanguage, Word, WordExample, WordFrequency, WordLevel, WordPack, WordPhrase } from '../types';
 import { getStudyLevelRank } from '../lib/levels';
 import { createFallbackWordImage } from '../lib/wordImages';
 import { deriveFrenchLatinTranscription } from '../lib/utils';
@@ -132,6 +133,13 @@ const CONTEXT_URLS: Record<LearningLanguage, string> = {
   french: '/data/word_context_fr.json',
   japanese: '/data/word_context_ja.json',
 };
+/** word → [place in the frequency list, share of everyday text in millionths]. */
+type WordRankFile = Record<string, [number, number]>;
+
+const RANK_URLS: Record<LearningLanguage, string> = {
+  french: '/data/word_rank_fr.json',
+  japanese: '/data/word_rank_ja.json',
+};
 const FREQUENCIES: ReadonlySet<string> = new Set<WordFrequency>(['high', 'mid', 'low']);
 
 function text(value: unknown): string | undefined {
@@ -157,6 +165,66 @@ async function loadWordContext(language: LearningLanguage): Promise<WordContextF
     // The words still work without context: one example, no definition.
     return {};
   }
+}
+
+/** word id → its example as tiles (see scripts/build_japanese_phrases.mjs). */
+type PhraseFile = Record<string, { e: number; t: Array<string | [string, string]>; u: number[]; f?: 1 }>;
+
+async function loadPhrases(): Promise<PhraseFile> {
+  try {
+    const file = await fetchJson<unknown>('/data/phrases_ja.json');
+    return file && typeof file === 'object' && !Array.isArray(file) ? (file as PhraseFile) : {};
+  } catch {
+    // Without phrases the task is replaced by choosing the word.
+    return {};
+  }
+}
+
+/**
+ * The rest of the thousand most common Japanese words, written for étudier.
+ * Kept beside the French word lists rather than in the code.
+ */
+async function loadCommonJapaneseWords(everyday: (seed: EverydaySeed) => Word): Promise<Word[]> {
+  try {
+    const file = await fetchJson<unknown>('/data/words_ja_common.json');
+    return Array.isArray(file) ? (file as EverydaySeed[]).map(everyday) : [];
+  } catch {
+    // The course still works without them, only with fewer words.
+    return [];
+  }
+}
+
+/** Adds the phrase to put together, when its tiles still spell the word's example. */
+export function withPhrase(word: Word, phrases: PhraseFile): Word {
+  const entry = Object.prototype.hasOwnProperty.call(phrases, word.id) ? phrases[word.id] : undefined;
+  const example = entry ? word.examples?.[entry.e] : undefined;
+  if (!entry || !example || !Array.isArray(entry.t) || !Array.isArray(entry.u)) return word;
+  const tiles = entry.t.map((tile) => (typeof tile === 'string' ? { text: tile, reading: tile } : { text: tile[0], reading: tile[1] }));
+  const letters = (text: string) => text.replace(/[、。！？!?・\s]/g, '');
+  if (letters(tiles.map((tile) => tile.text).join('')) !== letters(example.original)) return word;
+  if (entry.u.reduce((sum, count) => sum + count, 0) !== tiles.length) return word;
+  const phrase: WordPhrase = {
+    original: example.original, reading: example.reading, translation: example.translation, tiles, units: entry.u, fixedStart: entry.f === 1,
+  };
+  return { ...word, phrase };
+}
+
+async function loadWordRanks(language: LearningLanguage): Promise<WordRankFile> {
+  try {
+    const file = await fetchJson<unknown>(RANK_URLS[language]);
+    return file && typeof file === 'object' && !Array.isArray(file) ? (file as WordRankFile) : {};
+  } catch {
+    // Without the list new words fall back to their frequency label.
+    return {};
+  }
+}
+
+/** Adds how common the word is, from the frequency list. */
+export function withWordRank(word: Word, ranks: WordRankFile): Word {
+  const key = word.language === 'french' ? word.original.toLowerCase().replace(/’/g, "'") : word.original;
+  const entry = Object.prototype.hasOwnProperty.call(ranks, key) ? ranks[key] : undefined;
+  if (!Array.isArray(entry) || !Number.isFinite(entry[0]) || !Number.isFinite(entry[1])) return word;
+  return { ...word, rank: entry[0], share: entry[1] };
 }
 
 /** Adds the written context; its first example becomes the word's main example. */
@@ -1124,14 +1192,7 @@ function normalizeWord(word: Word): Word {
   const fallbackImage =
     word.imagePath || word.imageUrl
       ? null
-      : word.language === 'japanese'
-        ? {
-            src: '/generated-word-images/ja-association-matter.webp',
-            alt: `Ассоциативное изображение: ${word.translation}`,
-            category: 'japanese',
-            illustrationType: 'photo-association',
-          }
-        : createFallbackWordImage(word);
+      : createFallbackWordImage(word);
   const improvedExamples =
     word.language === 'french' && !word.examples?.length
       ? improveWordExamples(word)
@@ -1162,11 +1223,7 @@ function normalizeWord(word: Word): Word {
     imagePrompt: word.imagePrompt ?? undefined,
     imageSource:
       word.imageSource
-      ?? (fallbackImage
-        ? word.language === 'japanese'
-          ? 'generated:openai-imagegen:fallback'
-          : 'generated:semantic-svg-v2'
-        : undefined),
+      ?? (fallbackImage ? 'generated:semantic-svg-v2' : undefined),
   };
 }
 
@@ -1206,6 +1263,7 @@ async function fetchJson<T>(url: string): Promise<T> {
 }
 
 function frequencyRank(word: Word): number {
+  if (word.rank) return word.rank;
   const match = /^ja-(\d+)$/.exec(word.id);
   if (match) return Number(match[1]);
   // The everyday N5 basics are spread evenly among the frequency list.
@@ -1248,22 +1306,32 @@ export async function loadWords(language: LearningLanguage): Promise<Word[]> {
   const wordsPromise = (async () => {
     const wordImageManifestPromise = loadWordImageManifest();
     const contextPromise = loadWordContext(language);
+    const ranksPromise = loadWordRanks(language);
 
     if (language === 'japanese') {
+      const everydayPromise = import('./japaneseEveryday');
       const [
         { JAPANESE_CORE_WORDS },
         { applyJapaneseWordCorrection, JAPANESE_EXCLUDED_WORDS, cleanJapaneseEntry },
         { JAPANESE_JLPT_LEVELS },
         { JAPANESE_BASIC_WORDS },
+        { JAPANESE_EVERYDAY_WORDS },
+        commonWords,
         wordImageManifest,
         context,
+        ranks,
+        phrases,
       ] = await Promise.all([
         import('./japaneseWords'),
         import('./japaneseWordCorrections'),
         import('./japaneseJlpt'),
         import('./japaneseBasics'),
+        everydayPromise,
+        everydayPromise.then(({ everyday }) => loadCommonJapaneseWords(everyday)),
         wordImageManifestPromise,
         contextPromise,
+        ranksPromise,
+        loadPhrases(),
       ]);
 
       return sortWordsByCurriculum(
@@ -1274,13 +1342,14 @@ export async function loadWords(language: LearningLanguage): Promise<Word[]> {
           ...JAPANESE_BASIC_WORDS.filter((word) => !isExcludedByReview(word)).map((word) =>
             normalizeWord(withWordContext(applyJapaneseReviewFix({ ...word, ...wordImageManifest[word.id] }), context[word.id])),
           ),
+          ...[...JAPANESE_EVERYDAY_WORDS, ...commonWords].map((word) => normalizeWord(withWordContext({ ...word, ...wordImageManifest[word.id] }, context[word.id]))),
           ...getPackWords('japanese').map((word) => normalizeWord(withWordContext({ ...word, ...wordImageManifest[word.id] }, context[word.id]))),
-        ].map((word) => withJlptLevel(word, JAPANESE_JLPT_LEVELS)),
+        ].map((word) => withPhrase(withWordRank(withJlptLevel(word, JAPANESE_JLPT_LEVELS), ranks), phrases)),
         language,
       );
     }
 
-    const [datasetResults, wordImageManifest, context] = await Promise.all([
+    const [datasetResults, wordImageManifest, context, ranks] = await Promise.all([
       Promise.allSettled(
         DATASET_URLS.map((url) =>
           fetchJson<Array<Omit<Word, 'packIds' | 'source' | 'language'>>>(url),
@@ -1288,6 +1357,7 @@ export async function loadWords(language: LearningLanguage): Promise<Word[]> {
       ),
       wordImageManifestPromise,
       contextPromise,
+      ranksPromise,
     ]);
     const parts = datasetResults
       .filter((result): result is PromiseFulfilledResult<Array<Omit<Word, 'packIds' | 'source' | 'language'>>> => result.status === 'fulfilled')
@@ -1306,7 +1376,7 @@ export async function loadWords(language: LearningLanguage): Promise<Word[]> {
           )
           .filter((word) => isSupportedCoreWord(word)),
         ...getPackWords('french').map((word) => normalizeWord(withWordContext({ ...word, ...wordImageManifest[word.id] }, context[word.id]))),
-      ],
+      ].map((word) => withWordRank(word, ranks)),
       language,
     );
   })();

@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Exercise, Word } from '../types';
-import { getExerciseCopy } from '../lib/wordPresentation';
+import type { Exercise, ExerciseOption, Word } from '../types';
+import { isAcceptedAnswer } from '../lib/exercises';
+import { alignFurigana } from '../lib/furigana';
+import { getReadingPreferences } from '../lib/readingPrefs';
+import { getExerciseCopy, getPhraseRomaji } from '../lib/wordPresentation';
 import { CenteredWordBlock } from './CenteredWordBlock';
+import { JapaneseSentence } from './JapaneseSentence';
 import { LessonCard } from './LessonCard';
 import { SentenceAudioButton } from './SentenceAudioButton';
 
@@ -17,10 +21,23 @@ interface SentenceOrderExerciseProps {
   onIgnoreWord?: () => void;
 }
 
+/** A tile; kanji carry their kana reading above, so an unknown word can be read. */
+function TileText({ tile }: { tile?: ExerciseOption }) {
+  if (!tile) return null;
+  const parts = tile.reading && /\p{Script=Han}/u.test(tile.label) ? alignFurigana(tile.label, tile.reading) : null;
+  if (!parts) return <>{tile.label}</>;
+  return (
+    <span>
+      {parts.map((part, index) => (part.reading === undefined ? part.text : <ruby key={index}>{part.text}<rt>{part.reading}</rt></ruby>))}
+    </span>
+  );
+}
+
 /**
  * «Соберите фразу»: the words of the example sentence are shuffled; the
  * learner taps them in order (or presses their numbers), Backspace takes the
- * last one back, Enter checks.
+ * last one back, Enter checks. Japanese phrases are cut into words and
+ * particles, with the reading under the kanji, and every right order counts.
  */
 export function SentenceOrderExercise({
   exercise,
@@ -34,11 +51,15 @@ export function SentenceOrderExercise({
 }: SentenceOrderExerciseProps) {
   const copy = getExerciseCopy(exercise.type, word.language);
   const tiles = exercise.options ?? [];
+  const isJapanese = word.language === 'japanese';
+  const lang = isJapanese ? 'ja' : 'fr';
   const [picked, setPicked] = useState<string[]>([]);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const remaining = tiles.filter((tile) => !picked.includes(tile.id));
-  const assembled = picked.map((id) => tiles.find((tile) => tile.id === id)?.label ?? '').join(' ');
-  const isCorrect = isSubmitted && selectedAnswer === exercise.correctAnswer;
+  const assembled = picked.map((id) => tiles.find((tile) => tile.id === id)?.label ?? '').join(isJapanese ? '' : ' ');
+  const isCorrect = isSubmitted && selectedAnswer !== null && isAcceptedAnswer(exercise, selectedAnswer);
+  const isOtherOrder = isCorrect && selectedAnswer !== exercise.correctAnswer;
+  const phrase = isJapanese && word.phrase && exercise.context === word.phrase.original ? word.phrase : null;
   const complete = picked.length === tiles.length;
 
   useEffect(() => {
@@ -95,7 +116,7 @@ export function SentenceOrderExercise({
           <div
             className={['sentence-order-answer', isSubmitted ? (isCorrect ? 'correct' : 'incorrect') : ''].filter(Boolean).join(' ')}
             aria-label="Собранная фраза"
-            lang="fr"
+            lang={lang}
           >
             {picked.length === 0 ? <span className="sentence-order-placeholder">Нажмите на первое слово</span> : null}
             {picked.map((id, position) => (
@@ -107,27 +128,31 @@ export function SentenceOrderExercise({
                 title="Вернуть слово"
                 onClick={() => setPicked((current) => current.filter((_, index) => index !== position))}
               >
-                {tiles.find((tile) => tile.id === id)?.label}
+                <TileText tile={tiles.find((tile) => tile.id === id)} />
               </button>
             ))}
           </div>
           {!isSubmitted ? (
-            <div className="sentence-order-bank" lang="fr">
+            <div className="sentence-order-bank" lang={lang}>
               {remaining.map((tile, index) => (
                 <button key={tile.id} type="button" className="sentence-tile" onClick={() => setPicked((current) => [...current, tile.id])}>
                   {remaining.length <= 9 ? <span className="choice-key" aria-hidden="true">{index + 1}</span> : null}
-                  {tile.label}
+                  <TileText tile={tile} />
                 </button>
               ))}
             </div>
           ) : (
             <div className={isCorrect ? 'answer-feedback success' : 'answer-feedback error'}>
               <div>
-                <strong>{isCorrect ? 'Верно' : 'Правильный порядок:'}</strong>
+                <strong>{isOtherOrder ? 'Верно, так тоже можно. Обычный порядок:' : isCorrect ? 'Верно' : 'Правильный порядок:'}</strong>
                 <div className="feedback-example example-line">
-                  <span lang="fr">{exercise.correctAnswer}</span>
-                  <SentenceAudioButton text={word.example_original} language={word.language} />
+                  <span lang={lang}>
+                    {isJapanese ? <JapaneseSentence text={exercise.context ?? exercise.correctAnswer} reading={phrase?.reading} /> : exercise.correctAnswer}
+                  </span>
+                  <SentenceAudioButton text={isJapanese ? exercise.context ?? exercise.correctAnswer : word.example_original} language={word.language} />
                 </div>
+                {phrase?.reading ? <p className="sentence-order-reading" lang="ja">{phrase.reading}</p> : null}
+                {phrase && getReadingPreferences().romaji ? <p className="sentence-order-reading" lang="ja-Latn">{getPhraseRomaji(phrase.tiles)}</p> : null}
                 <p className="detail-copy">{exercise.prompt}</p>
               </div>
             </div>

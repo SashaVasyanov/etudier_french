@@ -1,4 +1,5 @@
-import { getStudyLevelRank } from './levels';
+import { haveSimilarKanji } from '../data/similarKanji';
+import { getCourseRank } from './levels';
 import type {
   AppStorage,
   Exercise,
@@ -11,10 +12,12 @@ import type {
   LessonStep,
   LessonSummary,
   Word,
+  WordPhrase,
   WordProgress,
 } from '../types';
+import { planDailyLesson, type DailyPlan } from './lessonPlan';
 import { getRecallProbability, getWordProgress, isWordDueForReview } from './storage';
-import { editDistance, hasTranslatedExample, isReviewDue, shuffleArray } from './utils';
+import { editDistance, hasTranslatedExample, isReviewDue, shuffleArray, stripFrenchArticleForDisplay } from './utils';
 import { containsJapaneseKanji, getFrenchArticleForWord, getFrenchGender, getJapaneseHiraganaReading } from './wordPresentation';
 
 interface LessonLimits {
@@ -40,6 +43,8 @@ interface CreateLessonSessionInput {
   durationMinutes: LessonDurationMinutes;
   wordTarget?: number;
   useFullPool?: boolean;
+  /** Daily lesson only: how many tasks fit the chosen minutes (see lessonPlan). */
+  stepBudget?: number;
   wordIds?: string[];
   /** Daily lesson only: restrict new words to these ids (a chosen topic pack),
    *  while due reviews still come from every word in `words`. */
@@ -63,7 +68,7 @@ interface CreateFlashcardSessionInput {
   title?: string;
 }
 
-function getNewWordsQuota(target: number): number {
+export function getNewWordsQuota(target: number): number {
   return Math.max(3, Math.round(target * 0.4));
 }
 
@@ -76,6 +81,8 @@ export interface DailyBalance {
   deferredNewWords: number;
   /** Review slots in the lesson after the balance. */
   reviewSlots: number;
+  /** The lesson fitted to the chosen minutes; absent without a length limit. */
+  plan?: DailyPlan;
 }
 
 /**
@@ -91,9 +98,22 @@ export function getDailyBalance(
   durationMinutes: LessonDurationMinutes,
   wordTarget?: number,
   useFullPool = false,
+  stepBudget?: number,
+  newWordIds?: ReadonlySet<string> | null,
 ): DailyBalance {
   const limits = getLessonLimits(durationMinutes, wordTarget, useFullPool, words.length);
   const dueCount = words.filter((word) => isWordDueForReview(getWordProgress(storage, word.id))).length;
+  if (stepBudget !== undefined && !useFullPool) {
+    const unseen = words.filter((word) => getWordProgress(storage, word.id).status === 'new' && (!newWordIds || newWordIds.has(word.id))).length;
+    const plan = planDailyLesson({
+      budget: stepBudget, quota: limits.newWords, due: dueCount, unseen, practice: pickPracticeCandidates(words, storage).length,
+      memoryChecks: pickLongTermMemoryWords(words, storage, limits.memoryCheckWords).length,
+    });
+    return {
+      dueCount, newWords: plan.newWords, reviewSlots: plan.reviewWords, plan,
+      deferredNewWords: Math.max(0, Math.min(limits.newWords, unseen) - plan.newWords),
+    };
+  }
   const slots = limits.activeWords;
   const newWords = dueCount >= slots * 2 ? 0 : dueCount > slots ? Math.max(1, Math.floor(limits.newWords / 2)) : limits.newWords;
   const deferredNewWords = limits.newWords - newWords;
@@ -198,6 +218,24 @@ function glossParts(translation: string): Set<string> {
   );
 }
 
+/**
+ * «Защищать» is both protéger and défendre: when the dictionary has another
+ * word with the same meaning, the typing task says how the wanted one starts.
+ */
+export function getTypingClue(word: Word, words: Word[]): string | undefined {
+  const senses = glossParts(word.translation);
+  const own = comparableWord(word).original;
+  const hasSynonym = words.some((candidate) =>
+    candidate.id !== word.id
+    && candidate.language === word.language
+    && comparableWord(candidate).original !== own
+    && [...glossParts(candidate.translation)].some((part) => senses.has(part)));
+  if (!hasSynonym) return undefined;
+  const answer = word.language === 'japanese' ? getJapaneseHiraganaReading(word) : stripFrenchArticleForDisplay(word.original);
+  if (!answer || [...answer].length < 2) return undefined;
+  return `Подходит несколько слов. Нужное начинается на «${[...answer][0]}»`;
+}
+
 function buildChoiceOptions(word: Word, words: Word[], mode: 'translation' | 'original', distinctMeaning = false): ExerciseOption[] {
   const correctLabel = mode === 'translation' ? word.translation : word.original;
   const comparable = comparableText;
@@ -256,6 +294,53 @@ function buildChoiceOptions(word: Word, words: Word[], mode: 'translation' | 'or
   ]);
 }
 
+/** Where the kana of a word stands: 食べる → «漢べる», お金 → «お漢», 勉強する → «漢漢する». */
+function kanjiShape(original: string): string {
+  return original.replace(/[\p{Script=Han}々]/gu, '漢');
+}
+
+/** The first meaning of a word, short enough for a line under an option. */
+function shortMeaning(translation: string): string {
+  return translation.replace(/\([^)]*\)/g, '').split(/\s*[/;,]\s*/).map((part) => part.trim()).find(Boolean) ?? translation;
+}
+
+/**
+ * Wrong options for «Как это пишется?»: words in kanji whose kana stands in the
+ * same places (調べる, 比べる beside 食べる), sharing a kanji or having a similar
+ * one, so the answer is found by the kanji and not by elimination.
+ */
+export function pickKanjiDistractors(word: Word, words: Word[]): Word[] {
+  const reading = getJapaneseHiraganaReading(word);
+  const shape = kanjiShape(word.original);
+  const kanji = new Set([...word.original].filter((char) => containsJapaneseKanji(char)));
+  const senses = glossParts(word.translation);
+  const seen = new Set([word.original]);
+  return words
+    .filter((candidate) =>
+      candidate.language === 'japanese'
+      && containsJapaneseKanji(candidate.original)
+      && candidate.original !== word.original
+      // A homophone or a synonym would be a second right answer.
+      && getJapaneseHiraganaReading(candidate) !== reading
+      && ![...glossParts(candidate.translation)].some((part) => senses.has(part)))
+    .map((candidate) => {
+      const other = kanjiShape(candidate.original);
+      let score = Math.random() * 2;
+      if (other === shape) score += 8;
+      else if (other.slice(-1) === shape.slice(-1)) score += 3;
+      if (other.length === shape.length) score += 1;
+      if ([...candidate.original].some((char) => kanji.has(char))) score += 3;
+      if (haveSimilarKanji(word.original, candidate.original)) score += 3;
+      if (candidate.part_of_speech === word.part_of_speech) score += 1;
+      if (candidate.jlpt === word.jlpt) score += 1;
+      return { candidate, score };
+    })
+    .sort((left, right) => right.score - left.score)
+    .map(({ candidate }) => candidate)
+    .filter((candidate) => (seen.has(candidate.original) ? false : (seen.add(candidate.original), true)))
+    .slice(0, 3);
+}
+
 /** Words of the example sentence for «Соберите фразу»; null when the sentence
  *  has no spaces (Japanese) or is too short or too long to be a puzzle. */
 export function getSentenceTokens(word: Word): string[] | null {
@@ -278,6 +363,28 @@ export function getSentenceTokens(word: Word): string[] | null {
   return merged.length >= 3 && new Set(merged.map((token) => token.toLocaleLowerCase())).size >= 3 ? merged : null;
 }
 
+/** Every right order of a Japanese phrase, the usual one first: the parts before
+ *  the predicate may change places, what describes a noun stays before it. */
+export function getPhraseOrders(phrase: WordPhrase): string[] {
+  let from = 0;
+  const parts = phrase.units.map((count) => {
+    const part = phrase.tiles.slice(from, from + count).map((tile) => tile.text).join('');
+    from += count;
+    return part;
+  });
+  const opening = phrase.fixedStart ? parts.slice(0, 1) : [];
+  const predicate = parts.slice(-1);
+  const free = parts.slice(opening.length, -1);
+  const permute = (items: string[]): string[][] =>
+    items.length <= 1 ? [items] : items.flatMap((item, index) => permute([...items.slice(0, index), ...items.slice(index + 1)]).map((rest) => [item, ...rest]));
+  return [...new Set(permute(free).map((order) => [...opening, ...order, ...predicate].join('')))];
+}
+
+/** Whether the submitted answer is right, counting every accepted word order. */
+export function isAcceptedAnswer(exercise: Exercise, answer: string): boolean {
+  return answer === exercise.correctAnswer || Boolean(exercise.acceptedAnswers?.includes(answer));
+}
+
 function getArticleGender(word: Word): 'm' | 'f' | null {
   const gender = getFrenchGender(word);
   if (gender !== 'm' && gender !== 'f') return null;
@@ -287,7 +394,7 @@ function getArticleGender(word: Word): 'm' | 'f' | null {
 }
 
 function canCreateExercise(word: Word, type: ExerciseType): boolean {
-  if (type === 'sentence_order') return getSentenceTokens(word) !== null;
+  if (type === 'sentence_order') return word.language === 'japanese' ? Boolean(word.phrase) : getSentenceTokens(word) !== null;
   if (type === 'sentence_dictation') {
     const tokens = getSentenceTokens(word);
     return tokens !== null && tokens.length <= 8 && word.example_original.length <= 60;
@@ -296,7 +403,7 @@ function canCreateExercise(word: Word, type: ExerciseType): boolean {
     return hasTranslatedExample(word) && word.example_original.trim() !== word.original.trim();
   }
   if (type === 'article_choice') return getArticleGender(word) !== null;
-  if (type === 'kanji_reading_choice') {
+  if (type === 'kanji_reading_choice' || type === 'kanji_choice') {
     return word.language === 'japanese' && containsJapaneseKanji(word.original) && Boolean(getJapaneseHiraganaReading(word));
   }
 
@@ -337,7 +444,9 @@ function getAvailableExerciseTypes(word: Word, exerciseTypes: ExerciseType[]): E
       || type === 'article_choice' || type === 'kanji_reading_choice'
       ? 'translation_to_original_choice'
       : null;
-  });
+  })
+    // A word written in kanji is chosen among other kanji, not among any words.
+    .map((type) => (type === 'translation_to_original_choice' && canCreateExercise(word, 'kanji_choice') ? 'kanji_choice' : type));
 
   return Array.from(new Set(availableTypes.filter((type): type is ExerciseType => type !== null)));
 }
@@ -456,6 +565,7 @@ export function createExercise(word: Word, optionPool: Word[], type: ExerciseTyp
         type,
         wordId: word.id,
         prompt: word.translation,
+        context: getTypingClue(word, optionPool),
         correctAnswer: word.original,
       };
     case 'kanji_to_hiragana_input': {
@@ -476,6 +586,25 @@ export function createExercise(word: Word, optionPool: Word[], type: ExerciseTyp
     case 'sentence_cloze_input':
       return createExercise(word, optionPool, 'translation_to_original_input', index);
     case 'sentence_order': {
+      if (word.phrase) {
+        const { phrase } = word;
+        const orders = getPhraseOrders(phrase);
+        const order = phrase.tiles.map((tile, position) => ({ id: `${word.id}-t${position}`, label: tile.text, reading: tile.reading }));
+        let shuffled = shuffleArray(order);
+        for (let attempt = 0; attempt < 5 && orders.includes(shuffled.map((item) => item.label).join('')); attempt += 1) {
+          shuffled = shuffleArray(order);
+        }
+        return {
+          id: `${word.id}-${type}-${index}`,
+          type,
+          wordId: word.id,
+          prompt: phrase.translation,
+          context: phrase.original,
+          correctAnswer: orders[0],
+          options: shuffled,
+          ...(orders.length > 1 ? { acceptedAnswers: orders.slice(1) } : {}),
+        };
+      }
       const tokens = getSentenceTokens(word);
       if (!tokens) return createExercise(word, optionPool, 'translation_to_original_choice', index);
       const order = tokens.map((label, position) => ({ id: `${word.id}-t${position}`, label }));
@@ -572,6 +701,25 @@ export function createExercise(word: Word, optionPool: Word[], type: ExerciseTyp
         options: shuffleArray([{ id: `${word.id}-reading`, label: reading }, ...distractors]),
       };
     }
+    case 'kanji_choice': {
+      const reading = getJapaneseHiraganaReading(word);
+      const distractors = reading ? pickKanjiDistractors(word, optionPool) : [];
+      if (!reading || distractors.length < 2) return createExercise(word, optionPool, 'translation_to_original_choice', index);
+      const describe = (item: Word): ExerciseOption => ({
+        id: item.id,
+        label: item.original,
+        note: `${getJapaneseHiraganaReading(item) ?? ''} · ${shortMeaning(item.translation)}`,
+      });
+      return {
+        id: `${word.id}-${type}-${index}`,
+        type,
+        wordId: word.id,
+        // Asked by the reading or by the meaning, equally often.
+        prompt: Math.random() < 0.5 ? reading : word.translation,
+        correctAnswer: word.original,
+        options: shuffleArray([word, ...distractors].map(describe)),
+      };
+    }
     case 'memory_check':
       return {
         id: `${word.id}-${type}-${index}`,
@@ -587,10 +735,10 @@ export function createExercise(word: Word, optionPool: Word[], type: ExerciseTyp
 }
 
 function sortByCurriculum(left: Word, right: Word): number {
-  const levelDiff = getStudyLevelRank(left) - getStudyLevelRank(right);
+  const rankDiff = getCourseRank(left) - getCourseRank(right);
 
-  if (levelDiff !== 0) {
-    return levelDiff;
+  if (rankDiff !== 0) {
+    return rankDiff;
   }
 
   return left.id.localeCompare(right.id);
@@ -731,6 +879,7 @@ function reorderExerciseTypesForWord(word: Word, storage: AppStorage, exerciseTy
       audio_sentence_choice: 1,
       article_choice: 0,
       kanji_reading_choice: 0,
+      kanji_choice: 0,
       sentence_dictation: 3,
       definition_choice: 2,
       letter_assembly: 1,
@@ -748,6 +897,7 @@ function reorderExerciseTypesForWord(word: Word, storage: AppStorage, exerciseTy
       audio_sentence_choice: 1,
       article_choice: 1,
       kanji_reading_choice: 1,
+      kanji_choice: 0,
       sentence_dictation: 1,
       definition_choice: 0,
       letter_assembly: 1,
@@ -765,6 +915,7 @@ function reorderExerciseTypesForWord(word: Word, storage: AppStorage, exerciseTy
       audio_sentence_choice: 1,
       article_choice: 2,
       kanji_reading_choice: 1,
+      kanji_choice: 0,
       sentence_dictation: 0,
       definition_choice: 0,
       letter_assembly: 2,
@@ -785,17 +936,51 @@ function reorderExerciseTypesForWord(word: Word, storage: AppStorage, exerciseTy
     .flatMap(([, types]) => shuffleArray(types));
 }
 
+/** Tasks answered by picking one of several options. */
+const RECOGNITION_TYPES = new Set<ExerciseType>([
+  'original_to_translation_choice', 'translation_to_original_choice', 'audio_to_translation_choice',
+  'audio_sentence_choice', 'definition_choice', 'kanji_reading_choice', 'kanji_choice', 'article_choice',
+]);
+
+/**
+ * Whether a review of the word starts with writing it. A new word (its first
+ * review), one forgotten last time and a difficult one start with a choice.
+ */
+export function startsWithWriting(progress: WordProgress): boolean {
+  return (progress.status === 'review' || progress.status === 'mastered') && progress.repetition_step >= 2;
+}
+
+/**
+ * Tasks of one review: the first answer decides the next interval, so it is
+ * the honest one. A choice of four lets a forgotten word through by luck, and
+ * for a weak word it is followed by writing, which catches the lucky guess.
+ */
+function orderForReview(progress: WordProgress, types: ExerciseType[], offset: number): ExerciseType[] {
+  const writing: ExerciseType = 'translation_to_original_input';
+  if (!types.includes(writing)) return types;
+  const rest = types.filter((type) => type !== writing);
+  const rotated = rest.length > 0 ? [...rest.slice(offset % rest.length), ...rest.slice(0, offset % rest.length)] : [];
+  if (startsWithWriting(progress)) return [writing, ...rotated];
+  const recognition = rotated.find((type) => RECOGNITION_TYPES.has(type));
+  return recognition ? [recognition, writing, ...rotated.filter((type) => type !== recognition)] : [writing, ...rotated];
+}
+
 function buildExerciseSequence(
   words: Word[],
   exerciseTypes: ExerciseType[],
   storage?: AppStorage,
   perWord?: number,
+  isReview = false,
 ): Array<{ word: Word; type: ExerciseType }> {
   const orderedWords = storage ? rankWordsForStudy(words, storage) : shuffleArray(words);
   const queues = orderedWords.map((word, wordIndex) => {
     const types = storage
       ? reorderExerciseTypesForWord(word, storage, exerciseTypes)
       : shuffleArray(getAvailableExerciseTypes(word, exerciseTypes));
+    if (isReview && storage) {
+      const ordered = orderForReview(getWordProgress(storage, word.id), types, wordIndex);
+      return { word, queue: perWord ? ordered.slice(0, perWord) : ordered };
+    }
     if (!perWord || perWord >= types.length) return { word, queue: types };
     // Each word gets a few of the module's task types, starting at a
     // different one for every word, so a module mixes all of its types.
@@ -833,11 +1018,48 @@ function buildExerciseSequence(
   return sequence;
 }
 
-function pickNewWords(words: Word[], storage: AppStorage, limit: number): Word[] {
-  return words
+const FUNCTION_WORDS = new Set(['determiner', 'preposition', 'pronoun', 'conjunction', 'particle']);
+
+/** Two new words that are easily mixed up when met on the same day: the same
+ *  reading (暑い / 熱い), a shared sense, or nearly the same spelling. */
+export function areEasilyConfused(left: Word, right: Word): boolean {
+  const a = comparableWord(left).original;
+  const b = comparableWord(right).original;
+  if (left.language === 'japanese') {
+    const reading = getJapaneseHiraganaReading(left);
+    if (reading && reading === getJapaneseHiraganaReading(right)) return true;
+  } else if (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a) || editDistance(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) / 4)))) {
+    return true;
+  }
+  const senses = glossParts(left.translation);
+  return [...glossParts(right.translation)].some((part) => senses.has(part));
+}
+
+/**
+ * The next new words: the most common ones first. Words that are easily
+ * confused are not introduced together, and grammar words (de, que, その) take
+ * at most a third of the day, so a lesson always has words to picture.
+ */
+export function pickNewWords(words: Word[], storage: AppStorage, limit: number): Word[] {
+  const queue = words
     .filter((word) => getWordProgress(storage, word.id).status === 'new')
-    .sort(sortByCurriculum)
-    .slice(0, limit);
+    .sort(sortByCurriculum);
+  const functionLimit = Math.ceil(limit / 3);
+  const picked: Word[] = [];
+  const postponed: Word[] = [];
+  let functionWords = 0;
+  for (const word of queue) {
+    if (picked.length >= limit) break;
+    const isFunctionWord = FUNCTION_WORDS.has(word.part_of_speech);
+    if ((isFunctionWord && functionWords >= functionLimit) || picked.some((other) => areEasilyConfused(word, other))) {
+      if (postponed.length < limit) postponed.push(word);
+      continue;
+    }
+    picked.push(word);
+    if (isFunctionWord) functionWords += 1;
+  }
+  // A small topic pack may have nothing else left.
+  return [...picked, ...postponed].slice(0, limit);
 }
 
 function pickLearningWords(words: Word[], storage: AppStorage, limit: number): Word[] {
@@ -845,6 +1067,14 @@ function pickLearningWords(words: Word[], storage: AppStorage, limit: number): W
     .filter((word) => isWordDueForReview(getWordProgress(storage, word.id)))
     .sort((left, right) => getStudyUrgency(getWordProgress(storage, right.id)) - getStudyUrgency(getWordProgress(storage, left.id)))
     .slice(0, limit);
+}
+
+/** Words being learned that are not due today: they fill a lesson short of reviews. */
+function pickPracticeCandidates(words: Word[], storage: AppStorage): Word[] {
+  return words.filter((word) => {
+    const progress = getWordProgress(storage, word.id);
+    return !['new', 'known', 'ignored', 'mastered'].includes(progress.status) && !isWordDueForReview(progress);
+  });
 }
 
 function interleaveWordGroups(...groups: Word[][]): Word[] {
@@ -1023,14 +1253,21 @@ function createDailySession(
   wordTarget?: number,
   useFullPool = false,
   newWordIds?: string[],
+  stepBudget?: number,
 ): LessonSession | null {
-  const balance = getDailyBalance(words, storage, durationMinutes, wordTarget, useFullPool);
-  const baseLimits = getLessonLimits(durationMinutes, wordTarget, useFullPool, words.length);
-  const limits = { ...baseLimits, newWords: balance.newWords, activeWords: balance.reviewSlots };
   const newWordIdSet = newWordIds ? new Set(newWordIds) : null;
+  const balance = getDailyBalance(words, storage, durationMinutes, wordTarget, useFullPool, stepBudget, newWordIdSet);
+  const { plan } = balance;
+  const baseLimits = getLessonLimits(durationMinutes, wordTarget, useFullPool, words.length);
+  const limits = {
+    ...baseLimits,
+    newWords: balance.newWords,
+    activeWords: balance.reviewSlots,
+    ...(plan ? { recapWords: plan.recapWords } : {}),
+  };
   const newWords = pickNewWords(newWordIdSet ? words.filter((word) => newWordIdSet.has(word.id)) : words, storage, limits.newWords);
   const learningWords = pickLearningWords(words, storage, limits.activeWords);
-  const introductionWords = newWords.length > 0 ? newWords : learningWords.slice(0, Math.max(1, baseLimits.newWords));
+  const introductionWords = newWords.length > 0 ? newWords : learningWords.slice(0, Math.max(1, plan?.warmupWords ?? baseLimits.newWords));
   const scheduledReviewWords = learningWords;
   // A daily lesson always has five meaningful modules. On a learner's first
   // day there are no previously scheduled reviews, so the same new words are
@@ -1038,22 +1275,33 @@ function createDailySession(
   const reviewWords =
     scheduledReviewWords.length > 0
       ? scheduledReviewWords
-      : introductionWords.slice(0, Math.max(1, Math.min(introductionWords.length, limits.activeWords)));
+      : introductionWords.slice(0, plan ? introductionWords.length : Math.max(1, Math.min(introductionWords.length, limits.activeWords)));
   // A new word is met three times in a lesson (twice in training, once in the
   // final check): more repetitions on the same day add little to memory.
   // Mixed reinforcement is for reviews; only on a day without reviews do the
   // new words fill it, once each.
   const hasScheduledReviews = scheduledReviewWords.length > 0;
-  const selectedReinforcementWords = pickReinforcementWords(
-    hasScheduledReviews ? [] : introductionWords,
-    reviewWords,
-    limits.reinforcementWords,
-  );
+  // Nothing new and nothing due means there is no lesson today, only practice.
+  const practiceWords = plan && introductionWords.length > 0
+    ? rankWordsForStudy(pickPracticeCandidates(words, storage), storage).slice(0, plan.reinforcementWords)
+    : [];
+  const selectedReinforcementWords = plan
+    ? uniqueWords([...scheduledReviewWords.filter((word) => !introductionWords.includes(word)), ...practiceWords, ...introductionWords])
+        .slice(0, plan.reinforcementWords)
+    : pickReinforcementWords(
+        hasScheduledReviews ? [] : introductionWords,
+        reviewWords,
+        limits.reinforcementWords,
+      );
   const reinforcementWords =
     selectedReinforcementWords.length > 0
       ? selectedReinforcementWords
       : uniqueWords([...introductionWords, ...reviewWords]).slice(0, Math.max(1, limits.reinforcementWords));
-  const selectedRecapWords = pickRecapWords(newWords, reviewWords, reinforcementWords, limits.recapWords);
+  // The words of the warm-up were asked most often already: they come last.
+  const recapReviewWords = plan && newWords.length === 0
+    ? uniqueWords([...reviewWords.filter((word) => !introductionWords.includes(word)), ...introductionWords])
+    : reviewWords;
+  const selectedRecapWords = pickRecapWords(newWords, recapReviewWords, reinforcementWords, limits.recapWords);
   const recapWords =
     selectedRecapWords.length > 0
       ? selectedRecapWords
@@ -1086,11 +1334,13 @@ function createDailySession(
           const result = createExerciseModule(
             'module-recall-warmup',
             'Вспомните слова',
-            'Выберите значение слова — ответ откроется только после выбора.',
+            'Напишите слово по переводу, а трудное — узнайте среди вариантов. Ответ откроется после вашего.',
             introductionWords,
-            ['original_to_translation_choice'],
+            ['original_to_translation_choice', 'kanji_choice', 'translation_to_original_input'],
             uniqueWords(words),
             storage,
+            1,
+            true,
           );
           return { ...result, module: { ...result.module, theme: 'review' as const, position: 1 } };
         })();
@@ -1116,10 +1366,11 @@ function createDailySession(
       ? 'Возврат к словам, которые еще требуют внимания.'
       : 'Первое повторение новых слов после знакомства и тренировки.',
     reviewWords,
-    ['audio_to_translation_choice', 'translation_to_original_input', 'definition_choice', 'kanji_reading_choice', 'audio_sentence_choice', 'original_to_translation_choice', 'audio_to_original_input'],
+    ['audio_to_translation_choice', 'translation_to_original_input', 'definition_choice', 'kanji_reading_choice', 'kanji_choice', 'audio_sentence_choice', 'original_to_translation_choice', 'audio_to_original_input'],
     uniqueWords(words),
     storage,
     hasScheduledReviews ? 2 : 1,
+    hasScheduledReviews,
   );
   const module4 = createExerciseModule(
     'module-reinforcement',
@@ -1129,7 +1380,7 @@ function createDailySession(
     ['sentence_order', 'definition_choice', 'letter_assembly', 'audio_sentence_choice', 'sentence_dictation', 'translation_to_original_choice', 'audio_to_original_input', 'original_to_translation_choice'],
     uniqueWords(words),
     storage,
-    1,
+    plan?.reinforcementPerWord ?? 1,
   );
   const module5 = addMemoryCheckExercises(
     createExerciseModule(
@@ -1204,6 +1455,8 @@ function createQuickReviewSession(
     ['original_to_translation_choice', 'translation_to_original_input', 'audio_to_translation_choice'],
     uniqueWords(words),
     storage,
+    2,
+    true,
   );
   const modules = renumberModules([result.module]);
   return {
@@ -1302,10 +1555,7 @@ function createExtraSession(
 ): LessonSession | null {
   const limits = getLessonLimits(durationMinutes, wordTarget, useFullPool, words.length);
   const focusWords = pickExtraFocusWords(words, storage, limits.activeWords);
-  const newWords = words
-    .filter((word) => getWordProgress(storage, word.id).status === 'new' && !focusWords.some((item) => item.id === word.id))
-    .sort(sortByCurriculum)
-    .slice(0, limits.newWords);
+  const newWords = pickNewWords(words.filter((word) => !focusWords.some((item) => item.id === word.id)), storage, limits.newWords);
   const mixedWords = shuffleArray(uniqueWords([...focusWords, ...newWords])).slice(0, limits.reinforcementWords);
   const memoryCheckWords = pickLongTermMemoryWords(
     words,
@@ -1329,6 +1579,8 @@ function createExtraSession(
     ['original_to_translation_choice', 'translation_to_original_choice', 'audio_sentence_choice', 'kanji_reading_choice', 'translation_to_original_input'],
     uniqueWords(words),
     storage,
+    2,
+    true,
   );
   const module3 = createExerciseModule(
     mode === 'pack' ? 'module-pack-new' : 'module-extra-new',
@@ -1473,9 +1725,10 @@ function createExerciseModule(
   optionPool: Word[] = words,
   storage?: AppStorage,
   perWord = 2,
+  isReview = false,
 ): { module: LessonModule; exercises: Exercise[] } {
   const orderedWords = storage ? weaveWordOrder(rankWordsForStudy(words, storage)) : shuffleArray(words);
-  const sequence = buildExerciseSequence(orderedWords, exerciseTypes, storage, perWord);
+  const sequence = buildExerciseSequence(orderedWords, exerciseTypes, storage, perWord, isReview);
   const exercises = sequence.map((item, index) => {
     const exercise = createExercise(item.word, optionPool, item.type, index);
     return { ...exercise, id: `${id}-${exercise.id}` };
@@ -1561,32 +1814,42 @@ function buildSteps(modules: LessonModule[], moduleExercises: Record<string, Exe
   return steps;
 }
 
+/** A word missed again and again comes back until its first right answer, at most this many times a lesson. */
+export const MAX_RETRIES_PER_WORD = 3;
+
 export function scheduleExerciseRetry(
   session: LessonSession,
   currentStepIndex: number,
   failedExercise: Exercise,
   word: Word,
+  /** The dictionary, to tell the word from its synonyms when it is typed again. */
+  words: Word[] = [word],
 ): LessonSession {
-  const retryAlreadyScheduled =
-    Boolean(failedExercise.retryOfExerciseId) ||
-    session.exercises.some((exercise) => exercise.wordId === word.id && Boolean(exercise.retryOfExerciseId));
+  const earlierRetries = session.exercises.filter((exercise) => exercise.wordId === word.id && exercise.retryOfExerciseId).length;
+  const retryIsAhead = session.steps
+    .slice(currentStepIndex + 1)
+    .some((step) => step.kind === 'exercise' && step.wordId === word.id && Boolean(step.exercise.retryOfExerciseId));
 
-  if (retryAlreadyScheduled) {
+  if (retryIsAhead || earlierRetries >= MAX_RETRIES_PER_WORD) {
     return session;
   }
 
   // The return asks for the word itself; after a failed typing task it is
-  // asked by ear, so the retry is not the same task twice.
-  const candidateTypes: ExerciseType[] = failedExercise.type === 'translation_to_original_input'
-    ? ['audio_to_original_input', 'translation_to_original_input']
-    : ['translation_to_original_input'];
+  // asked by ear, so the retry is not the same task twice. Missed again, the
+  // word is put together from its letters before it is written once more.
+  const candidateTypes: ExerciseType[] = earlierRetries === 1 && failedExercise.type !== 'letter_assembly'
+    ? ['letter_assembly', 'translation_to_original_input']
+    : failedExercise.type === 'translation_to_original_input'
+      ? ['audio_to_original_input', 'translation_to_original_input']
+      : ['translation_to_original_input'];
+  const originalExerciseId = failedExercise.retryOfExerciseId ?? failedExercise.id;
   const retryType = candidateTypes.find((type) => canCreateExercise(word, type)) ?? 'translation_to_original_input';
   const retryIndex = session.exercises.length;
-  const baseRetryExercise = createExercise(word, [word], retryType, retryIndex);
+  const baseRetryExercise = createExercise(word, words, retryType, retryIndex);
   const retryExercise: Exercise = {
     ...baseRetryExercise,
-    id: `${failedExercise.id}-retry-${retryIndex}`,
-    retryOfExerciseId: failedExercise.id,
+    id: `${originalExerciseId}-retry-${retryIndex}`,
+    retryOfExerciseId: originalExerciseId,
   };
   // Place the retry after three other tasks whenever enough lesson steps remain.
   const insertionIndex = Math.min(session.steps.length, currentStepIndex + 4);
@@ -1680,6 +1943,7 @@ export function createLessonSession({
   durationMinutes,
   wordTarget,
   useFullPool = false,
+  stepBudget,
   wordIds,
   newWordIds,
   activePackIds = [],
@@ -1694,7 +1958,7 @@ export function createLessonSession({
   }
 
   if (mode === 'default') {
-    const session = createDailySession(eligibleWords, storage, activePackIds, durationMinutes, wordTarget, useFullPool, newWordIds);
+    const session = createDailySession(eligibleWords, storage, activePackIds, durationMinutes, wordTarget, useFullPool, newWordIds, stepBudget);
     return session && title ? { ...session, title } : session;
   }
 

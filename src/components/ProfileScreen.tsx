@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
+import { getNewWordsQuota } from '../lib/exercises';
+import { getLessonStepBudget, getSecondsPerStep } from '../lib/lessonPlan';
 import { isInMemory } from '../lib/milestones';
 import { LEARNING_LANGUAGE_OPTIONS, getLearningLanguageMenuLabel } from '../lib/languages';
 import { getCurrentStreakDays } from '../lib/storage';
 import { summarizeStudyHistory, summarizeWordStatuses } from '../lib/studyMetrics';
-import { formatDateTimeLabel, formatDurationLabel, formatLongDateLabel, countRu, pluralRu, RU_LESSONS, RU_MISTAKES, RU_MODULES, RU_WORDS } from '../lib/utils';
+import { formatDateTimeLabel, formatDurationLabel, formatLongDateLabel, countRu, pluralRu, RU_LESSONS, RU_MISTAKES, RU_MODULES, RU_TASKS, RU_WORDS } from '../lib/utils';
 import type {
   ContentIssue,
   ComfortPreferences,
@@ -114,6 +116,12 @@ export default function ProfileScreen({
   const lessonsCompleted = Math.max(storage.lessonTotals[learningLanguage], languageHistory.length);
   const selectedPack = packs.find((pack) => pack.id === lessonSourcePackId) ?? null;
   const displayName = profile.displayName.trim() || 'Ученик';
+  const secondsPerStep = Math.round(getSecondsPerStep(storage));
+  const stepBudget = getLessonStepBudget({ ...storage, lessonDurationEnabled: true }) ?? 0;
+  const paceNote = [
+    storage.lessonPace?.[learningLanguage] ? 'Одно задание занимает у вас' : 'Пока считаем, что одно задание занимает',
+    `около ${secondsPerStep} с, это примерно ${countRu(stepBudget, RU_TASKS)} на урок. Перерывы не считаются.`,
+  ].join(' ');
 
   return (
     <section className="settings-page">
@@ -215,7 +223,7 @@ export default function ProfileScreen({
               Лимит длительности
               <small>
                 {lessonDurationEnabled
-                  ? 'Урок ограничен выбранными минутами и количеством слов.'
+                  ? 'Урок собирается под выбранные минуты: сколько заданий в него войдёт, зависит от вашего темпа.'
                   : 'Без лимита: все запланированные повторения сразу, новые слова — по дневной норме.'}
               </small>
             </span>
@@ -232,7 +240,7 @@ export default function ProfileScreen({
           <label className="settings-row">
             <span>
               Длительность
-              <small>Влияет на размер и плотность урока.</small>
+              <small>{paceNote}</small>
             </span>
             <select
               className="settings-select"
@@ -250,8 +258,8 @@ export default function ProfileScreen({
 
           <label className="settings-row">
             <span>
-              Слов в уроке
-              <small>Задаёт объём урока и дневную норму новых слов. Длительность подстроится сама.</small>
+              Новых слов в день
+              <small>Когда повторять почти нечего, урок добавит до половины сверх этого, а когда повторений много — новых будет меньше.</small>
             </span>
             <select
               className="settings-select"
@@ -260,7 +268,7 @@ export default function ProfileScreen({
             >
               {WORD_TARGET_OPTIONS.map((option) => (
                 <option key={option} value={option}>
-                  {option} слов
+                  {countRu(getNewWordsQuota(option), RU_WORDS)}
                 </option>
               ))}
             </select>

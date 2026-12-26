@@ -14,6 +14,7 @@ interface ReadingScreenProps {
   /** Every dictionary word, also from packs that are switched off (for texts). */
   dictionaryWords: Word[];
   storage: AppStorage;
+  onQuizResult: (textId: string, correct: number, total: number) => void;
   onClose: () => void;
 }
 
@@ -27,7 +28,7 @@ function findWord(text: string, word: string): { start: number; end: number } | 
  * «Чтение»: a few sentences built from words already met. Read first, check
  * the translation per sentence, listen to one or to all of them.
  */
-export default function ReadingScreen({ words, dictionaryWords, storage, onClose }: ReadingScreenProps) {
+export default function ReadingScreen({ words, dictionaryWords, storage, onQuizResult, onClose }: ReadingScreenProps) {
   const [mode, setMode] = useState<'phrases' | 'texts'>('phrases');
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1_000_000));
   const [shown, setShown] = useState<Set<string>>(new Set());
@@ -82,7 +83,7 @@ export default function ReadingScreen({ words, dictionaryWords, storage, onClose
         )}
       </header>
 
-      {mode === 'texts' ? <MiniTextsView language={language} words={textWords} storage={storage} /> : null}
+      {mode === 'texts' ? <MiniTextsView language={language} words={textWords} storage={storage} onQuizResult={onQuizResult} /> : null}
       {mode === 'phrases' ? (
       <ol className="reading-list">
         {sentences.map((sentence) => (

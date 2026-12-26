@@ -976,7 +976,7 @@
   font-size: 1.15rem;
 }
 
-/* After the answer: the word, its kana reading, and furigana big enough to read. */
+/* After the answer: the word, its kana and romaji, and furigana big enough to read. */
 .desktop-app-layout .answer-word-details {
   gap: 4px 14px;
 }
@@ -993,6 +993,13 @@
   font-size: 1.6rem;
   font-weight: 600;
   opacity: 0.9;
+}
+
+.desktop-app-layout .answer-feedback-romaji {
+  color: color-mix(in srgb, var(--label) 82%, transparent);
+  font-size: 1.35rem;
+  font-weight: 500;
+  opacity: 1;
 }
 
 .desktop-app-layout .answer-feedback-translation {

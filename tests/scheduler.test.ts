@@ -258,7 +258,14 @@ describe('grading and long intervals', () => {
     expect(gradeReview([...[0, 1, 2, 3, 4, 5].map((n) => correct('a', n)), wrong('a', 6), wrong('a', 7)])).toBe(2);
     expect(gradeReview([timed(correct('a', 0), 20000), correct('a', 1)])).toBe(2);
     expect(gradeReview([timed(correct('a', 0), 3000, true), correct('a', 1)])).toBe(2);
-    expect(gradeReview([correct('a', 0), wrong('a', 1)])).toBe(1);
+    // Written from memory first: one later slip is «с трудом», two are «забыл».
+    expect(gradeReview([correct('a', 0), wrong('a', 1)])).toBe(2);
+    expect(gradeReview([correct('a', 0), wrong('a', 1), wrong('a', 2)])).toBe(1);
+    // A lucky choice does not hide a word that then could not be written.
+    expect(gradeReview([choice('a', true, 0), wrong('a', 1)])).toBe(1);
+    // Returns to the mistake within the lesson do not improve the grade.
+    const retry = { ...correct('a', 2), exerciseId: 'a-1-retry-9' };
+    expect(gradeReview([choice('a', true, 0), wrong('a', 1), retry, { ...retry, exerciseId: 'a-1-retry-10' }])).toBe(1);
     expect(gradeReview([wrong('a', 0), correct('a', 1), correct('a', 2)])).toBe(1);
   });
 
@@ -306,5 +313,44 @@ describe('review fixes', () => {
       setDayStartHour(0);
       process.env.TZ = previousTz;
     }
+  });
+});
+
+describe('review history and writing', () => {
+  const day = (offset: number) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12);
+  const choice = (id: string, n = 0) => ({ ...outcome(id, true, n), type: 'original_to_translation_choice' as const });
+  const almostMastered = () => progress('a', 'review', {
+    repetition_step: 5, interval_days: 30, stability: 30, difficulty: 5, last_review_at: day(-30).toISOString(),
+    next_review_at: day(-1).toISOString(), successful_review_dates: [localDateKey(day(-60)), localDateKey(day(-30))],
+  });
+
+  it('does not call a word learned until it was written from memory', () => {
+    const chosen = applyOutcomes(storage({ a: almostMastered() }), [choice('a'), choice('a', 1)], now).progressByWordId.a;
+    expect(chosen.status).toBe('review');
+    expect(chosen.written_at).toBeUndefined();
+    const written = applyOutcomes(storage({ a: almostMastered() }), [correct('a')], now).progressByWordId.a;
+    expect(written.status).toBe('mastered');
+    expect(written.written_at).toBe(now.toISOString());
+  });
+
+  it('does not count writing with a hint or right after a mistake', () => {
+    const hinted = applyOutcomes(storage({ a: almostMastered() }), [choice('a'), { ...correct('a', 1), hinted: true }], now).progressByWordId.a;
+    expect(hinted.written_at).toBeUndefined();
+    const retried = applyOutcomes(storage({ a: almostMastered() }), [choice('a'), { ...correct('a', 1), exerciseId: 'a-0-retry-5' }], now).progressByWordId.a;
+    expect(retried.written_at).toBeUndefined();
+  });
+
+  it('keeps every graded review with its day and survives saving', async () => {
+    const { exportStorageSnapshot, importStorageSnapshot, readReviewLog } = await import('../src/lib/storage');
+    let state = applyOutcomes(storage(), [choice('a'), correct('a', 1)], now);
+    // Practice before the due date is not a review.
+    state = applyOutcomes(state, [correct('a')], now);
+    const later = day(10);
+    state = applyOutcomes(state, [wrong('a')], later);
+    const restored = importStorageSnapshot(exportStorageSnapshot(state)).progressByWordId.a;
+    expect(readReviewLog(restored)).toEqual([
+      { date: localDateKey(now), grade: 3 },
+      { date: localDateKey(later), grade: 1 },
+    ]);
   });
 });

@@ -416,6 +416,16 @@
   text-align: left;
 }
 
+/* Reading and meaning of a kanji option, once the task is answered. */
+.lesson-choice-grid .choice-button.japanese-kanji-choice .choice-note {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body, inherit);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
 /* Keyboard hint: 1–9 pick an answer. */
 .choice-key {
   display: inline-grid;
@@ -2549,6 +2559,22 @@ button:active:not(:disabled) {
   font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+
+.answer-feedback-readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+
+.answer-feedback-romaji {
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
   opacity: 0.82;
   overflow-wrap: anywhere;
 }
@@ -6609,4 +6635,161 @@ ruby rt {
 
 .answer-context .word-example-translation {
   font-size: 0.85rem;
+}
+
+/* Help for a word that keeps being forgotten: own association and picture. */
+.memory-aid {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--label);
+}
+
+.memory-aid-title,
+.memory-aid-note,
+.memory-aid-error {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.memory-aid-note > span {
+  display: block;
+  color: var(--label-2);
+  font-size: 0.82rem;
+}
+
+.memory-aid-error {
+  color: var(--red);
+}
+
+.memory-aid-editor {
+  display: grid;
+  gap: 8px;
+}
+
+.memory-aid-editor label {
+  color: var(--label-2);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.memory-aid-editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--label);
+  font: inherit;
+  resize: vertical;
+}
+
+.memory-aid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.memory-aid-actions button {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.input-note {
+  margin: 0;
+  color: var(--label-2);
+  font-size: 0.95rem;
+}
+
+/* «Соберите фразу» in Japanese: larger tiles with the reading over the kanji. */
+.sentence-order [lang='ja'] .sentence-tile,
+[lang='ja'].sentence-order-answer .sentence-tile,
+[lang='ja'].sentence-order-bank .sentence-tile {
+  font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.9;
+}
+
+.sentence-tile rt {
+  color: var(--label-2);
+  font-size: 0.55em;
+  font-weight: 400;
+}
+
+.sentence-order-reading {
+  margin: 0;
+  color: color-mix(in srgb, var(--label) 82%, transparent);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* Questions on a short text. */
+.mini-text-quiz {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+
+.mini-text-quiz .radical-options {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.mini-text-quiz h3,
+.mini-text-quiz p {
+  margin: 0;
+}
+
+.mini-text-quiz h3 {
+  font-size: 1.2rem;
+}
+
+.mini-text-quiz-answer {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.mini-text-quiz-answer.success strong {
+  color: var(--green);
+}
+
+.mini-text-quiz-answer.error strong {
+  color: var(--red);
+}
+
+.mini-text-quiz-answer [lang='ja'] {
+  font-size: 1.15rem;
+}
+
+.mini-text-quiz-answer button {
+  margin-top: 6px;
+}
+
+.mini-text-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-text-result {
+  color: var(--green);
+}
+
+/* The real result on Home: how much of everyday text is familiar. */
+.known-share {
+  margin: 8px 0 0;
+  color: var(--label-2);
+  font-size: 0.92rem;
+}
+
+.known-share strong {
+  color: var(--label);
+  font-size: 1.15rem;
 }

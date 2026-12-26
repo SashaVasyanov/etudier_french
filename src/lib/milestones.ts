@@ -31,6 +31,25 @@ export function getMemoryMilestone(count: number): MemoryMilestone {
   return { count, reached, next, progress: Math.min(1, Math.max(0, progress)) };
 }
 
+/**
+ * How much of an everyday text (films, news, books, the web) is made of words
+ * in memory, 0–1; null when the frequency list is not loaded. Japanese is
+ * counted without particles and endings, which the dictionary does not teach.
+ */
+export function getKnownTextShare(words: Word[], storage: AppStorage): number | null {
+  if (!words.some((word) => word.share !== undefined)) return null;
+  const counted = new Set<string>();
+  let millionths = 0;
+  for (const word of words) {
+    // A homonym (la poste, le poste) shares one line of the list.
+    const key = word.original.toLocaleLowerCase();
+    if (!word.share || counted.has(key) || !isInMemory(storage.progressByWordId[word.id])) continue;
+    counted.add(key);
+    millionths += word.share;
+  }
+  return Math.min(1, millionths / 1_000_000);
+}
+
 export interface LevelProgress {
   level: StudyLevel;
   label: string;

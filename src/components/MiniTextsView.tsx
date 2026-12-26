@@ -1,16 +1,19 @@
 import { useMemo, useState } from 'react';
 import { MINI_TEXTS, type MiniText, type MiniTextWord } from '../data/miniTexts';
+import { MINI_TEXT_QUESTIONS } from '../data/miniTextQuestions';
 import { playTextAudio } from '../lib/audio';
 import { findDictionaryWord, getMiniWordState, indexWords, rankMiniTexts, segmentSentence, type MiniWordState } from '../lib/miniTexts';
 import type { AppStorage, LearningLanguage, Word } from '../types';
 import { pluralRu } from '../lib/utils';
 import { AppIcon } from './AppIcon';
+import { MiniTextQuiz } from './MiniTextQuiz';
 import { SentenceAudioButton } from './SentenceAudioButton';
 
 interface MiniTextsViewProps {
   language: LearningLanguage;
   words: Word[];
   storage: AppStorage;
+  onQuizResult: (textId: string, correct: number, total: number) => void;
 }
 
 const STATE_LABELS: Record<MiniWordState, string> = {
@@ -21,7 +24,7 @@ const STATE_LABELS: Record<MiniWordState, string> = {
 };
 
 /** Short texts: list ranked by how familiar they are, then one text to read. */
-export function MiniTextsView({ language, words, storage }: MiniTextsViewProps) {
+export function MiniTextsView({ language, words, storage, onQuizResult }: MiniTextsViewProps) {
   const index = useMemo(() => indexWords(words), [words]);
   const ranked = useMemo(
     () => rankMiniTexts(MINI_TEXTS.filter((text) => text.language === language), index, storage),
@@ -31,7 +34,7 @@ export function MiniTextsView({ language, words, storage }: MiniTextsViewProps) 
   const open = ranked.find((item) => item.text.id === openId)?.text ?? null;
 
   if (open) {
-    return <MiniTextReader text={open} index={index} storage={storage} onBack={() => setOpenId(null)} />;
+    return <MiniTextReader text={open} index={index} storage={storage} onBack={() => setOpenId(null)} onQuizResult={onQuizResult} />;
   }
 
   return (
@@ -43,6 +46,9 @@ export function MiniTextsView({ language, words, storage }: MiniTextsViewProps) 
           <span lang={language === 'japanese' ? 'ja' : 'fr'} className="mini-text-preview">{text.sentences[0].original}</span>
           <span className="mini-text-meta">
             {stats.inDictionary > 0 ? `знакомо ${stats.met} из ${stats.inDictionary} ${pluralRu(stats.inDictionary, ['слова', 'слов', 'слов'])}` : `${text.sentences.length} предложения`}
+            {storage.miniTextResults?.[text.id] ? (
+              <span className="mini-text-result"> · понято {storage.miniTextResults[text.id].correct} из {storage.miniTextResults[text.id].total}</span>
+            ) : null}
           </span>
         </button>
       ))}
@@ -55,9 +61,12 @@ interface MiniTextReaderProps {
   index: Map<string, Word>;
   storage: AppStorage;
   onBack: () => void;
+  onQuizResult: (textId: string, correct: number, total: number) => void;
 }
 
-function MiniTextReader({ text, index, storage, onBack }: MiniTextReaderProps) {
+function MiniTextReader({ text, index, storage, onBack, onQuizResult }: MiniTextReaderProps) {
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const questionCount = MINI_TEXT_QUESTIONS[text.id]?.length ?? 0;
   const [selected, setSelected] = useState<MiniTextWord | null>(null);
   const [shown, setShown] = useState<Set<number>>(new Set());
   const lang = text.language === 'japanese' ? 'ja' : 'fr';
@@ -92,10 +101,25 @@ function MiniTextReader({ text, index, storage, onBack }: MiniTextReaderProps) {
           <button
             type="button"
             className="radical-secondary-button"
+            disabled={isQuizOpen}
             onClick={() => setShown(allShown ? new Set() : new Set(text.sentences.map((_, position) => position)))}
           >
             {allShown ? 'Скрыть перевод' : 'Перевод всего текста'}
           </button>
+          {questionCount > 0 && !isQuizOpen ? (
+            <button
+              type="button"
+              className="radical-primary-button"
+              onClick={() => {
+                // The translation would give the answers away.
+                setShown(new Set());
+                setSelected(null);
+                setIsQuizOpen(true);
+              }}
+            >
+              Проверить понимание
+            </button>
+          ) : null}
         </div>
       </header>
 
@@ -129,7 +153,7 @@ function MiniTextReader({ text, index, storage, onBack }: MiniTextReaderProps) {
                 {sentence.reading ? <p className="reading-kana" lang="ja">{sentence.reading}</p> : null}
                 <p className="reading-translation">{sentence.translation}</p>
               </>
-            ) : (
+            ) : isQuizOpen ? null : (
               <button type="button" className="text-action-button reading-reveal" onClick={() => toggle(position)}>
                 {sentence.reading ? 'Показать чтение и перевод' : 'Показать перевод'}
               </button>
@@ -137,6 +161,10 @@ function MiniTextReader({ text, index, storage, onBack }: MiniTextReaderProps) {
           </li>
         ))}
       </ol>
+
+      {isQuizOpen ? (
+        <MiniTextQuiz text={text} onFinish={(correct, total) => onQuizResult(text.id, correct, total)} onClose={() => setIsQuizOpen(false)} />
+      ) : null}
 
       <div className={selected ? 'mini-word-panel' : 'mini-word-panel empty'} aria-live="polite">
         {selected ? (

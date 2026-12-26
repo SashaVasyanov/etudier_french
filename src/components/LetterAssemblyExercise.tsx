@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Exercise, Word } from '../types';
 import { getDisplayWord, getExerciseCopy } from '../lib/wordPresentation';
 import { AnswerContext } from './AnswerContext';
+import { AnswerWordDetails } from './AnswerWordDetails';
 import { CenteredWordBlock } from './CenteredWordBlock';
 import { HintButton } from './HintButton';
 import { LessonCard } from './LessonCard';
@@ -149,8 +150,14 @@ export function LetterAssemblyExercise({
             <div className={isCorrect ? 'answer-feedback success' : 'answer-feedback error'}>
               <div>
                 <strong>{isCorrect ? (hintsUsed ? 'Верно, с подсказкой' : 'Верно') : 'Правильно так:'}</strong>
-                <span lang={lang}>{getDisplayWord(word)}</span>
-                <span className="answer-feedback-translation" lang="ru">{word.translation}</span>
+                {word.language === 'japanese' ? (
+                  <AnswerWordDetails word={word} />
+                ) : (
+                  <>
+                    <span lang={lang}>{getDisplayWord(word)}</span>
+                    <span className="answer-feedback-translation" lang="ru">{word.translation}</span>
+                  </>
+                )}
                 <AnswerContext word={word} />
               </div>
             </div>

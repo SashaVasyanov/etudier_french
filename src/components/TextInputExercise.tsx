@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { getLearningLanguageAdverb, getLearningLanguageTitle } from '../lib/languages';
-import { diffAnswer, editDistance, normalizeDictation, stripFrenchArticleForDisplay } from '../lib/utils';
-import { getExerciseCopy, getJapaneseHiraganaReading } from '../lib/wordPresentation';
+import { getLearningLanguageAdverb } from '../lib/languages';
+import { diffAnswer, editDistance, getJapaneseAnswerComparison, normalizeDictation, stripFrenchArticleForDisplay } from '../lib/utils';
+import { getExerciseCopy, getJapaneseHiraganaReading, getJapaneseRomaji } from '../lib/wordPresentation';
 import { HintButton } from './HintButton';
 import { AppIcon } from './AppIcon';
 import { WordImage } from './WordImage';
+import { useWordNote } from './WordMemoryAid';
 import type { Exercise, Word } from '../types';
 import { AnswerWordDetails } from './AnswerWordDetails';
 import { AnswerContext } from './AnswerContext';
@@ -48,13 +49,13 @@ export function TextInputExercise({
 }: TextInputExerciseProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const note = useWordNote(word.id);
   // A «Заполните пропуск» task left in a lesson saved before it was dropped is
   // asked as «Напишите слово» by its translation.
   const isLegacyCloze = exercise.type === 'sentence_cloze_input';
   const copy = getExerciseCopy(isLegacyCloze ? 'translation_to_original_input' : exercise.type, word.language);
   const prompt = isLegacyCloze ? word.translation : exercise.prompt;
   const languageAdverb = getLearningLanguageAdverb(word.language);
-  const languageTitle = getLearningLanguageTitle(word.language);
   const isDictation = exercise.type === 'sentence_dictation';
   const isAudioExercise = exercise.type === 'audio_to_original_input' || isDictation;
   const isReadingExercise = exercise.type === 'kanji_to_hiragana_input';
@@ -77,7 +78,7 @@ export function TextInputExercise({
     ? 'Хирагана обязательна; катакана тоже будет распознана'
     : word.language === 'japanese'
       ? 'Подойдут кандзи, хирагана, катакана или ромадзи'
-      : `Ответ должен быть на ${languageTitle} языке; артикль можно не писать`;
+      : `Напишите ответ ${languageAdverb}; артикль можно не писать`;
   const placeholder = isDictation
     ? 'Напишите фразу, которую услышали'
     : isReadingExercise
@@ -120,7 +121,14 @@ export function TextInputExercise({
   // Letter-by-letter comparison when the typed answer is close to the
   // dictionary form but not equal: a typo, a missing accent or a near guess.
   const answerDiff = (() => {
-    if (!isSubmitted || !value.trim() || word.language !== 'french') return null;
+    if (!isSubmitted || !value.trim()) return null;
+    if (word.language === 'japanese') {
+      if (isCorrect) return null;
+      const comparison = getJapaneseAnswerComparison(value, getJapaneseHiraganaReading(word), getJapaneseRomaji(word));
+      if (!comparison) return null;
+      const { typed, expected } = comparison;
+      return editDistance(typed, expected) <= Math.max(1, Math.floor(expected.length / 3)) ? diffAnswer(typed, expected) : null;
+    }
     // A dictation is compared as heard: without case and punctuation.
     const typed = isDictation ? normalizeDictation(value) : stripFrenchArticleForDisplay(value.trim());
     const expected = isDictation ? normalizeDictation(exercise.correctAnswer) : stripFrenchArticleForDisplay(exercise.correctAnswer.trim());
@@ -150,7 +158,7 @@ export function TextInputExercise({
           ) : (
             <CenteredWordBlock
               title={prompt}
-              subtitle={copy.hint}
+              subtitle={exercise.context ?? copy.hint}
               titleClassName={isReadingExercise ? 'lesson-prompt-title lesson-kanji-reading-prompt' : 'lesson-prompt-title lesson-translation'}
               subtitleClassName="lesson-prompt-copy"
             />
@@ -198,6 +206,8 @@ export function TextInputExercise({
             <HintButton label="Подсказка: следующая буква" disabled={!hintsLeft} onClick={takeHint} />
           ) : null}
           </div>
+
+          {note && hintsUsed > 0 && !isSubmitted ? <p className="input-note">Ваша ассоциация: {note}</p> : null}
 
           <div className="input-meta">
             <span>{answerFormatHint}</span>

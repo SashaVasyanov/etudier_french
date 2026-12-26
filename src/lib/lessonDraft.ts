@@ -11,6 +11,8 @@ export interface LessonDraft {
   isSubmitted: boolean;
   /** Last time the learner acted in this lesson (ISO); absent in older drafts. */
   updatedAt?: string;
+  /** Time spent on the tasks so far; absent in older drafts. */
+  activeMs?: number;
 }
 
 /** A daily lesson belongs to the local day it was started on. */
@@ -22,7 +24,7 @@ const keyFor = (language: LearningLanguage) => `anki-plus-daily-draft-${language
 const exerciseTypes = new Set([
   'audio_to_translation_choice', 'translation_to_original_choice', 'original_to_translation_choice',
   'audio_to_original_input', 'translation_to_original_input', 'kanji_to_hiragana_input',
-  'sentence_cloze_input', 'memory_check', 'sentence_order', 'audio_sentence_choice', 'article_choice', 'kanji_reading_choice', 'sentence_dictation',
+  'sentence_cloze_input', 'memory_check', 'sentence_order', 'audio_sentence_choice', 'article_choice', 'kanji_reading_choice', 'kanji_choice', 'sentence_dictation',
   'definition_choice', 'letter_assembly',
 ]);
 const themes = new Set(['new', 'practice', 'review', 'reinforcement', 'recap', 'mistakes']);
@@ -34,6 +36,7 @@ const fields = (value: Record<string, unknown>, names: string[]) => names.every(
 function isExercise(value: unknown): value is Exercise {
   return record(value) && fields(value, ['id', 'wordId', 'prompt', 'correctAnswer']) && exerciseTypes.has(String(value.type))
     && (value.context === undefined || typeof value.context === 'string')
+    && (value.acceptedAnswers === undefined || strings(value.acceptedAnswers))
     && (value.retryOfExerciseId === undefined || typeof value.retryOfExerciseId === 'string')
     && (value.options === undefined || (Array.isArray(value.options) && value.options.every((option: unknown) => record(option) && fields(option, ['id', 'label']))));
 }
@@ -71,6 +74,7 @@ function isDraft(value: unknown): value is LessonDraft {
     || !Array.isArray(value.outcomes) || !value.outcomes.every(isOutcome) || !strings(value.knownWordIds)
     || !(value.selectedAnswer === null || typeof value.selectedAnswer === 'string')
     || typeof value.typedAnswer !== 'string' || typeof value.isSubmitted !== 'boolean'
+    || (value.activeMs !== undefined && !(typeof value.activeMs === 'number' && Number.isFinite(value.activeMs) && value.activeMs >= 0))
     || (value.updatedAt !== undefined && !Number.isFinite(Date.parse(String(value.updatedAt))))) return false;
   const modules = session.modules as LessonModule[];
   const steps = session.steps as LessonStep[];

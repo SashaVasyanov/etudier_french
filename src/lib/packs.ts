@@ -58,8 +58,18 @@ export function getEnabledPackIds(storage: AppStorage): string[] {
     .map((packState) => packState.packId);
 }
 
+/** Share of everyday text (in millionths) of about the thousandth Japanese word. */
+const COMMON_WORD_SHARE = 150;
+
 export function isWordAvailable(word: Word, enabledPackIds: string[]): boolean {
   if (word.source === 'core' || word.source === 'custom') {
+    return true;
+  }
+
+  // 食べる, 行く, 駅, 犬 live only in packs, yet no beginner course can wait for
+  // a pack to be switched on: N5 words and the thousand most common ones
+  // (続ける, 準備, 意見) are always part of the lessons.
+  if (word.source === 'pack' && word.language === 'japanese' && (word.jlpt === 'N5' || (word.share ?? 0) >= COMMON_WORD_SHARE)) {
     return true;
   }
 

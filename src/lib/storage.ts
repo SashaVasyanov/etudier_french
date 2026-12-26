@@ -39,6 +39,7 @@ const MAX_CUSTOM_WORDS = 2_000;
 const MAX_CUSTOM_PACKS = 50;
 const MAX_WORDS_PER_PACK = 2_000;
 const MAX_SUCCESSFUL_REVIEW_DATES = 32;
+const MAX_REVIEW_LOG = 200;
 const VALID_WORD_STATUSES = new Set<WordStatus>(['new', 'learning', 'review', 'known', 'mastered', 'difficult', 'ignored']);
 
 interface StorageEnvelope {
@@ -282,7 +283,25 @@ function normalizeProgress(progress: Partial<WordProgress>, wordId: string): Wor
         }
       : {}),
     ...(typeof progress.lapses === 'number' && Number.isFinite(progress.lapses) ? { lapses: Math.max(0, Math.floor(progress.lapses)) } : {}),
+    ...(isValidDateString(progress.written_at) ? { written_at: progress.written_at } : {}),
+    ...(Array.isArray(progress.review_log)
+      ? { review_log: progress.review_log.filter((entry) => Number.isInteger(entry) && entry > 0 && entry % 10 >= 1 && entry % 10 <= 4).slice(-MAX_REVIEW_LOG) }
+      : {}),
   };
+}
+
+const LOG_DAY_MS = 24 * 60 * 60 * 1000;
+
+function encodeReview(dateKey: string, grade: Grade): number {
+  return Math.floor(Date.parse(`${dateKey}T00:00:00Z`) / LOG_DAY_MS) * 10 + grade;
+}
+
+/** The word's graded reviews with their dates, oldest first. */
+export function readReviewLog(progress: WordProgress): Array<{ date: string; grade: Grade }> {
+  return (progress.review_log ?? []).map((entry) => ({
+    date: new Date(Math.floor(entry / 10) * LOG_DAY_MS).toISOString().slice(0, 10),
+    grade: (entry % 10) as Grade,
+  }));
 }
 
 function normalizeCustomPack(value: unknown): import('../types').WordPack | null {
@@ -496,8 +515,11 @@ function normalizeStorage(parsedValue: Record<string, unknown>): AppStorage {
     speech: normalizeSpeech(parsed.speech),
     comfort: normalizeComfort(parsed.comfort),
     memoryCalibration: normalizeCalibration(parsed.memoryCalibration),
+    lessonPace: normalizeLessonPace(parsed.lessonPace),
     speedRecords: normalizeSpeedRecords(parsed.speedRecords),
     contentReports: normalizeContentReports(parsed.contentReports),
+    wordNotes: normalizeWordNotes(parsed.wordNotes),
+    miniTextResults: normalizeMiniTextResults(parsed.miniTextResults),
     desiredRetention: typeof parsed.desiredRetention === 'number' && Number.isFinite(parsed.desiredRetention)
       ? clamp(parsed.desiredRetention, MIN_RETENTION, MAX_RETENTION)
       : DEFAULT_RETENTION,
@@ -842,6 +864,14 @@ const RECALL_EXERCISES = new Set<ExerciseOutcome['type']>([
   'memory_check',
 ]);
 
+// Writing the word itself from its meaning: the proof that it can be used.
+const WRITTEN_EXERCISES = new Set<ExerciseOutcome['type']>(['translation_to_original_input', 'sentence_cloze_input']);
+
+/** A return to a mistake minutes later: it re-teaches the word, it does not measure memory. */
+function isRetryOutcome(outcome: ExerciseOutcome): boolean {
+  return outcome.exerciseId.includes('-retry-');
+}
+
 /** Time a first answer may take before it counts as «с трудом». */
 function slowAnswerMs(type: ExerciseOutcome['type']): number {
   const audio = type === 'audio_to_translation_choice' || type === 'audio_to_original_input' ? 3000 : type === 'sentence_dictation' ? 15000 : 0;
@@ -859,14 +889,20 @@ function quickAnswerMs(type: ExerciseOutcome['type']): number {
  * real recall signal: wrong → «забыл». A correct but slow first answer, a
  * one-letter typo or several later slips → «с трудом». All correct with a
  * quick typed (or spoken) recall → «легко». Otherwise «вспомнил».
+ *
+ * A right choice among four may be a guess, so a mistake after it means
+ * «забыл»; a word already written from memory is only marked down for it.
  */
-export function gradeReview(outcomes: ExerciseOutcome[]): Grade {
-  if (outcomes.length === 0) return 3;
-  const first = outcomes[0];
+export function gradeReview(allOutcomes: ExerciseOutcome[]): Grade {
+  if (allOutcomes.length === 0) return 3;
+  const first = allOutcomes[0];
+  if (!first.isCorrect) return 1;
+  const outcomes = allOutcomes.filter((outcome) => !isRetryOutcome(outcome));
   const correctAnswers = outcomes.filter((outcome) => outcome.isCorrect).length;
   const wrongAnswers = outcomes.length - correctAnswers;
-  if (!first.isCorrect) return 1;
-  if (correctAnswers / outcomes.length < SUCCESSFUL_SESSION_RATIO) return 1;
+  if (correctAnswers / outcomes.length < SUCCESSFUL_SESSION_RATIO) {
+    return WRITTEN_EXERCISES.has(first.type) && wrongAnswers === 1 ? 2 : 1;
+  }
   // A first answer found with a hint was remembered only in part.
   if (first.hinted) return 2;
   const slow = typeof first.responseMs === 'number' && first.responseMs > slowAnswerMs(first.type);
@@ -940,6 +976,19 @@ export function getRecallProbability(progress: WordProgress, now = new Date()): 
  */
 const CALIBRATION_PRIOR_LAPSES = 5;
 const CALIBRATION_FADE = 0.995;
+
+function normalizeLessonPace(value: unknown): AppStorage['lessonPace'] {
+  if (!isRecord(value)) return undefined;
+  const result: NonNullable<AppStorage['lessonPace']> = {};
+  for (const language of ['french', 'japanese'] as const) {
+    const entry = value[language];
+    if (!isRecord(entry)) continue;
+    const secondsPerStep = finiteNumber(entry.secondsPerStep, NaN);
+    if (!Number.isFinite(secondsPerStep) || secondsPerStep <= 0) continue;
+    result[language] = { secondsPerStep, lessons: nonNegativeInteger(entry.lessons) };
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
 
 function normalizeCalibration(value: unknown): AppStorage['memoryCalibration'] {
   if (!isRecord(value)) return undefined;
@@ -1048,6 +1097,11 @@ function buildAggregatedProgress(
     wrong_count: existing.wrong_count + wrongAnswers,
     last_seen_at: now.toISOString(),
   };
+  if (!base.written_at && outcomes.some((outcome) =>
+    outcome.isCorrect && !outcome.hinted && !isRetryOutcome(outcome) && WRITTEN_EXERCISES.has(outcome.type))) {
+    base.written_at = now.toISOString();
+  }
+  const withReview = (reviewGrade: Grade) => [...(existing.review_log ?? []), encodeReview(getTodayDateKey(now), reviewGrade)].slice(-MAX_REVIEW_LOG);
   const seed = `${existing.word_id}:${existing.repetition_step}`;
 
   if (existing.status === 'new') {
@@ -1067,6 +1121,7 @@ function buildAggregatedProgress(
         difficulty: firstState.difficulty,
         last_review_at: now.toISOString(),
         lapses: 0,
+        review_log: withReview(grade),
       },
       completedDueReview: false,
       becameMastered: false,
@@ -1090,6 +1145,7 @@ function buildAggregatedProgress(
     last_review_at: now.toISOString(),
     interval_days: schedule.intervalDays,
     next_review_at: schedule.nextReviewAt,
+    review_log: withReview(grade),
   };
 
   if (grade === 1) {
@@ -1117,7 +1173,7 @@ function buildAggregatedProgress(
     : [...existing.successful_review_dates, reviewDate].sort().slice(-MAX_SUCCESSFUL_REVIEW_DATES);
   const status: WordStatus =
     existing.status === 'mastered'
-    || (successfulReviewDates.length >= MASTERY_REVIEW_DAYS && elapsedDays >= MASTERY_INTERVAL_DAYS - 0.5)
+    || (successfulReviewDates.length >= MASTERY_REVIEW_DAYS && elapsedDays >= MASTERY_INTERVAL_DAYS - 0.5 && Boolean(base.written_at))
       ? 'mastered'
       : 'review';
   const becameMastered = existing.status !== 'mastered' && status === 'mastered';
@@ -1451,13 +1507,11 @@ export function setLessonWordTargetPreference(
   currentStorage: AppStorage,
   lessonWordTarget: LessonWordTarget,
 ): AppStorage {
-  // Keep the duration label honest: a 50-word lesson is not a 10-minute one.
-  const lessonDurationMinutes: LessonDurationMinutes = lessonWordTarget <= 15 ? 10 : lessonWordTarget <= 30 ? 20 : 30;
-
+  // It sets how many new words come a day. The length stays as chosen: the
+  // lesson is fitted to the minutes whatever it is made of (see lessonPlan).
   return {
     ...currentStorage,
     lessonWordTarget,
-    lessonDurationMinutes,
   };
 }
 
@@ -1797,6 +1851,50 @@ export function reportContentIssue(
 export function removeContentReport(currentStorage: AppStorage, wordId: string, issue: ContentIssue | null = null): AppStorage {
   const left = (currentStorage.contentReports ?? []).filter((item) => !(item.wordId === wordId && (issue === null || item.issue === issue)));
   return { ...currentStorage, contentReports: left.length > 0 ? left : undefined };
+}
+
+export const MAX_NOTE_LENGTH = 200;
+const MAX_WORD_NOTES = 2_000;
+/** Forgotten this many times, a word needs another way in, not one more repetition. */
+export const TROUBLE_LAPSES = 4;
+
+export function isTroubleWord(progress: WordProgress): boolean {
+  return (progress.lapses ?? 0) >= TROUBLE_LAPSES && progress.status !== 'known' && progress.status !== 'ignored';
+}
+
+function normalizeWordNotes(value: unknown): AppStorage['wordNotes'] {
+  if (!isRecord(value)) return undefined;
+  const entries = Object.entries(value)
+    .map(([wordId, note]) => [wordId, cleanText(note, '', MAX_NOTE_LENGTH)] as const)
+    .filter(([, note]) => note.length > 0)
+    .slice(-MAX_WORD_NOTES);
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
+/** Saves the learner's association for a word; an empty one removes it. */
+export function setWordNote(currentStorage: AppStorage, wordId: string, note: string): AppStorage {
+  return { ...currentStorage, wordNotes: normalizeWordNotes({ ...currentStorage.wordNotes, [wordId]: note }) };
+}
+
+function normalizeMiniTextResults(value: unknown): AppStorage['miniTextResults'] {
+  if (!isRecord(value)) return undefined;
+  const entries = Object.entries(value).flatMap(([textId, item]) => {
+    if (!isRecord(item) || !isValidDateKey(item.date)) return [];
+    const total = nonNegativeInteger(item.total);
+    const correct = Math.min(total, nonNegativeInteger(item.correct));
+    return total > 0 ? [[textId, { correct, total, date: item.date }] as const] : [];
+  });
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
+/** Keeps the best result on a text's questions. */
+export function recordMiniTextResult(currentStorage: AppStorage, textId: string, correct: number, total: number, now = new Date()): AppStorage {
+  const previous = currentStorage.miniTextResults?.[textId];
+  if (total <= 0 || (previous && previous.total === total && previous.correct >= correct)) return currentStorage;
+  return {
+    ...currentStorage,
+    miniTextResults: { ...currentStorage.miniTextResults, [textId]: { correct, total, date: getTodayDateKey(now) } },
+  };
 }
 
 function normalizeSpeedRecords(value: unknown): AppStorage['speedRecords'] {

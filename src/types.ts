@@ -29,6 +29,8 @@ export type ExerciseType =
   | 'article_choice'
   /** Japanese word with kanji: choose its reading. */
   | 'kanji_reading_choice'
+  /** Its reading or its meaning is given: choose the word among four written in kanji. */
+  | 'kanji_choice'
   | 'sentence_dictation'
   /** Read the definition in the studied language and choose the word. */
   | 'definition_choice'
@@ -46,6 +48,24 @@ export interface WordExample {
   translation: string;
   /** The studied word exactly as it appears in `original`. */
   form: string;
+}
+
+/** A tile of «Соберите фразу»: a word or a particle, with its kana reading. */
+export interface PhraseTile {
+  text: string;
+  reading: string;
+}
+
+/** A Japanese sentence cut into tiles, and the parts that may change places. */
+export interface WordPhrase {
+  original: string;
+  reading?: string;
+  translation: string;
+  tiles: PhraseTile[];
+  /** How many tiles move together, in order; the last part is the predicate. */
+  units: number[];
+  /** The first part (いいえ、すみません) stays first. */
+  fixedStart: boolean;
 }
 
 export interface Word {
@@ -81,6 +101,10 @@ export interface Word {
   /** French: IPA without slashes. */
   ipa?: string;
   frequency?: WordFrequency;
+  /** Place in the language's frequency list, 1 = the most common. */
+  rank?: number;
+  /** How much of everyday text the word makes up, in millionths. */
+  share?: number;
   /** A short definition in the studied language. */
   definition?: string;
   /** Japanese: the definition in kana. */
@@ -88,6 +112,8 @@ export interface Word {
   definition_translation?: string;
   /** Two or three examples; the first one is also `example_original`. */
   examples?: WordExample[];
+  /** Japanese: the example cut into tiles for «Соберите фразу». */
+  phrase?: WordPhrase;
   /** Set on a pack word that only shares its spelling with a dictionary word. */
   sense?: string;
 }
@@ -115,6 +141,12 @@ export interface WordProgress {
   last_review_at?: string | null;
   /** Times the word was forgotten at a due review. */
   lapses?: number;
+  /** First time the word was written from memory without a hint; a word is
+   *  not «выучено» before that. */
+  written_at?: string | null;
+  /** Every graded review, oldest first: local day number × 10 + grade (1–4).
+   *  What FSRS needs to fit its weights to this learner. */
+  review_log?: number[];
 }
 
 export type StorageErrorKind = 'read' | 'corrupt' | 'unsupported_version' | 'write';
@@ -138,6 +170,10 @@ export type StorageSaveResult =
 export interface ExerciseOption {
   id: string;
   label: string;
+  /** Japanese tiles: the kana reading, shown under kanji. */
+  reading?: string;
+  /** What the option is («しらべる · искать»), shown once the task is answered. */
+  note?: string;
 }
 
 export interface Exercise {
@@ -148,6 +184,8 @@ export interface Exercise {
   correctAnswer: string;
   context?: string;
   options?: ExerciseOption[];
+  /** Other right answers: Japanese allows several word orders. */
+  acceptedAnswers?: string[];
   retryOfExerciseId?: string;
 }
 
@@ -289,6 +327,13 @@ export interface RadicalStudyHistoryEntry {
   totalAnswers: number;
 }
 
+export interface LessonPace {
+  /** Seconds per planned task, breaks left out and repeated mistakes included. */
+  secondsPerStep: number;
+  /** Lessons measured. */
+  lessons: number;
+}
+
 export interface AppStorage {
   learningLanguage: LearningLanguage;
   progressByWordId: Record<string, WordProgress>;
@@ -325,8 +370,20 @@ export interface AppStorage {
   comfort?: ComfortPreferences;
   /** How this learner's lapses compare with the FSRS forecast, per language. */
   memoryCalibration?: Partial<Record<LearningLanguage, MemoryCalibration>>;
+  /** How long this learner spends on a task, measured on finished daily lessons. */
+  lessonPace?: Partial<Record<LearningLanguage, LessonPace>>;
   /** Words the learner marked as wrong («Сообщить об ошибке»), newest first. */
   contentReports?: ContentReport[];
+  /** The learner's own associations for words, by word id. */
+  wordNotes?: Record<string, string>;
+  /** Best result on the questions of each short text, by text id. */
+  miniTextResults?: Record<string, MiniTextResult>;
+}
+
+export interface MiniTextResult {
+  correct: number;
+  total: number;
+  date: string;
 }
 
 export type ContentIssue = 'translation' | 'example' | 'image' | 'sound' | 'other';
