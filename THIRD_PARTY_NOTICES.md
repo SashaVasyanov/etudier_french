@@ -31,6 +31,14 @@ Some abstract Japanese associations were generated specifically for étudier
 with OpenAI image generation. Those entries are identified by the
 `openai-imagegen` provider in the same manifest.
 
+## Word frequencies
+
+`public/data/word_rank_fr.json` and `public/data/word_rank_ja.json` (the order in
+which new words are taught and the share of everyday text they make up) are
+derived from [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer. Its
+data is distributed under the
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) license.
+
 ## JLPT vocabulary levels
 
 `src/data/japaneseJlpt.ts` assigns JLPT levels using the word lists from

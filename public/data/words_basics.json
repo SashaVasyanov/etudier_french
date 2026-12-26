@@ -1782,5 +1782,4878 @@
    "basics",
    "curated"
   ]
+ },
+ {
+  "id": "a1-que-b118",
+  "original": "que",
+  "translation": "что (союз)",
+  "transcription": "[kə]",
+  "audio_original": "",
+  "example_original": "Je pense que tu as raison.",
+  "example_translation": "Я думаю, что ты прав.",
+  "part_of_speech": "conjunction",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-pas-b119",
+  "original": "pas",
+  "translation": "не (ne … pas)",
+  "transcription": "[pa]",
+  "audio_original": "",
+  "example_original": "Je ne comprends pas.",
+  "example_translation": "Я не понимаю.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-ca-b120",
+  "original": "ça",
+  "translation": "это",
+  "transcription": "[sa]",
+  "audio_original": "",
+  "example_original": "Ça coûte dix euros.",
+  "example_translation": "Это стоит десять евро.",
+  "part_of_speech": "pronoun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-il-b121",
+  "original": "il",
+  "translation": "он",
+  "transcription": "[il]",
+  "audio_original": "",
+  "example_original": "Il travaille le lundi.",
+  "example_translation": "Он работает по понедельникам.",
+  "part_of_speech": "pronoun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-plus-b122",
+  "original": "plus",
+  "translation": "больше; ещё",
+  "transcription": "[ply]",
+  "audio_original": "",
+  "example_original": "Il est plus grand que moi.",
+  "example_translation": "Он выше меня.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-moins-b123",
+  "original": "moins",
+  "translation": "меньше",
+  "transcription": "[mwɛ̃]",
+  "audio_original": "",
+  "example_original": "Ce livre est moins cher.",
+  "example_translation": "Эта книга дешевле.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-la-b124",
+  "original": "là",
+  "translation": "там; тут",
+  "transcription": "[la]",
+  "audio_original": "",
+  "example_original": "Pose ton sac là.",
+  "example_translation": "Поставь сумку там.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-la-bas-b125",
+  "original": "là-bas",
+  "translation": "вон там",
+  "transcription": "[la.ba]",
+  "audio_original": "",
+  "example_original": "Tu vois la maison là-bas ?",
+  "example_translation": "Видишь дом вон там?",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-puis-b126",
+  "original": "puis",
+  "translation": "затем, потом",
+  "transcription": "[pɥi]",
+  "audio_original": "",
+  "example_original": "Je mange, puis je dors.",
+  "example_translation": "Я ем, а потом сплю.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-juste-b127",
+  "original": "juste",
+  "translation": "только; как раз",
+  "transcription": "[ʒyst]",
+  "audio_original": "",
+  "example_original": "Je veux juste un verre d’eau.",
+  "example_translation": "Я хочу только стакан воды.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-sur-b128",
+  "original": "sûr",
+  "translation": "уверенный",
+  "transcription": "[syʁ]",
+  "audio_original": "",
+  "example_original": "Je suis sûr de moi.",
+  "example_translation": "Я уверен в себе.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-mourir-b129",
+  "original": "mourir",
+  "translation": "умирать",
+  "transcription": "[mu.ʁiʁ]",
+  "audio_original": "",
+  "example_original": "Les plantes peuvent mourir sans eau.",
+  "example_translation": "Без воды растения могут умереть.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-plaire-b130",
+  "original": "plaire",
+  "translation": "нравиться",
+  "transcription": "[plɛʁ]",
+  "audio_original": "",
+  "example_original": "Ce film va te plaire.",
+  "example_translation": "Этот фильм тебе понравится.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-truc-b131",
+  "original": "truc",
+  "translation": "штука, вещь (разг.)",
+  "transcription": "[tʁyk]",
+  "audio_original": "",
+  "example_original": "C’est quoi, ce truc ?",
+  "example_translation": "Что это за штука?",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-revenir-b132",
+  "original": "revenir",
+  "translation": "возвращаться",
+  "transcription": "[ʁəv.niʁ]",
+  "audio_original": "",
+  "example_original": "Je dois revenir demain.",
+  "example_translation": "Я должен вернуться завтра.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-devenir-b133",
+  "original": "devenir",
+  "translation": "становиться",
+  "transcription": "[dəv.niʁ]",
+  "audio_original": "",
+  "example_original": "Il veut devenir médecin.",
+  "example_translation": "Он хочет стать врачом.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-affaire-b134",
+  "original": "affaire",
+  "translation": "дело",
+  "transcription": "[a.fɛʁ]",
+  "audio_original": "",
+  "example_original": "C’est une affaire importante.",
+  "example_translation": "Это важное дело.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-rendre-b135",
+  "original": "rendre",
+  "translation": "возвращать, отдавать",
+  "transcription": "[ʁɑ̃dʁ]",
+  "audio_original": "",
+  "example_original": "Je dois rendre ce livre.",
+  "example_translation": "Я должен вернуть эту книгу.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-partie-b136",
+  "original": "partie",
+  "translation": "часть",
+  "transcription": "[paʁ.ti]",
+  "audio_original": "",
+  "example_original": "La première partie est facile.",
+  "example_translation": "Первая часть лёгкая.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-fou-b137",
+  "original": "fou",
+  "translation": "сумасшедший",
+  "transcription": "[fu]",
+  "audio_original": "",
+  "example_original": "Tu es fou de sortir sans manteau !",
+  "example_translation": "Ты с ума сошёл — выходить без пальто!",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-aide-b138",
+  "original": "aide",
+  "translation": "помощь",
+  "transcription": "[ɛd]",
+  "audio_original": "",
+  "example_original": "J’ai besoin de ton aide.",
+  "example_translation": "Мне нужна твоя помощь.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-cas-b139",
+  "original": "cas",
+  "translation": "случай",
+  "transcription": "[ka]",
+  "audio_original": "",
+  "example_original": "Dans ce cas, je reste ici.",
+  "example_translation": "В таком случае я останусь здесь.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-genre-b140",
+  "original": "genre",
+  "translation": "вид, тип",
+  "transcription": "[ʒɑ̃ʁ]",
+  "audio_original": "",
+  "example_original": "Quel genre de musique aimes-tu ?",
+  "example_translation": "Какую музыку ты любишь?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-sentir-b141",
+  "original": "sentir",
+  "translation": "чувствовать; пахнуть",
+  "transcription": "[sɑ̃.tiʁ]",
+  "audio_original": "",
+  "example_original": "Je sens une odeur de café.",
+  "example_translation": "Я чувствую запах кофе.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-sembler-b142",
+  "original": "sembler",
+  "translation": "казаться",
+  "transcription": "[sɑ̃.ble]",
+  "audio_original": "",
+  "example_original": "Tu sembles fatigué.",
+  "example_translation": "Ты кажешься усталым.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-retrouver-b143",
+  "original": "retrouver",
+  "translation": "находить снова; встречаться",
+  "transcription": "[ʁə.tʁu.ve]",
+  "audio_original": "",
+  "example_original": "J’ai retrouvé mes clés.",
+  "example_translation": "Я нашёл свои ключи.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-sauver-b144",
+  "original": "sauver",
+  "translation": "спасать",
+  "transcription": "[so.ve]",
+  "audio_original": "",
+  "example_original": "Le médecin a sauvé l’enfant.",
+  "example_translation": "Врач спас ребёнка.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-tellement-b145",
+  "original": "tellement",
+  "translation": "так, настолько",
+  "transcription": "[tɛl.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Je suis tellement content !",
+  "example_translation": "Я так рад!",
+  "part_of_speech": "adverb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-rappeler-b146",
+  "original": "rappeler",
+  "translation": "напоминать; перезванивать",
+  "transcription": "[ʁa.ple]",
+  "audio_original": "",
+  "example_original": "Je vais te rappeler ce soir.",
+  "example_translation": "Я перезвоню тебе вечером.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-dur-b147",
+  "original": "dur",
+  "translation": "твёрдый; трудный",
+  "transcription": "[dyʁ]",
+  "audio_original": "",
+  "example_original": "Ce pain est trop dur.",
+  "example_translation": "Этот хлеб слишком твёрдый.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-guerre-b148",
+  "original": "guerre",
+  "translation": "война",
+  "transcription": "[ɡɛʁ]",
+  "audio_original": "",
+  "example_original": "La guerre est finie.",
+  "example_translation": "Война закончилась.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-faute-b149",
+  "original": "faute",
+  "translation": "ошибка; вина",
+  "transcription": "[fot]",
+  "audio_original": "",
+  "example_original": "Il y a une faute dans ce mot.",
+  "example_translation": "В этом слове ошибка.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-piece-b150",
+  "original": "pièce",
+  "translation": "комната; монета",
+  "transcription": "[pjɛs]",
+  "audio_original": "",
+  "example_original": "Cette pièce est très claire.",
+  "example_translation": "Эта комната очень светлая.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-sujet-b151",
+  "original": "sujet",
+  "translation": "тема",
+  "transcription": "[sy.ʒɛ]",
+  "audio_original": "",
+  "example_original": "Quel est le sujet du livre ?",
+  "example_translation": "Какая тема у книги?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-detester-b152",
+  "original": "détester",
+  "translation": "ненавидеть",
+  "transcription": "[de.tɛs.te]",
+  "audio_original": "",
+  "example_original": "Je déteste le froid.",
+  "example_translation": "Я ненавижу холод.",
+  "part_of_speech": "verb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-different-b153",
+  "original": "différent",
+  "translation": "другой, отличающийся",
+  "transcription": "[di.fe.ʁɑ̃]",
+  "audio_original": "",
+  "example_original": "Mon frère est très différent de moi.",
+  "example_translation": "Мой брат очень отличается от меня.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-salle-b154",
+  "original": "salle",
+  "translation": "зал",
+  "transcription": "[sal]",
+  "audio_original": "",
+  "example_original": "La salle est pleine.",
+  "example_translation": "Зал полон.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-soiree-b155",
+  "original": "soirée",
+  "translation": "вечер; вечеринка",
+  "transcription": "[swa.ʁe]",
+  "audio_original": "",
+  "example_original": "Nous avons passé une bonne soirée.",
+  "example_translation": "Мы хорошо провели вечер.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-loi-b156",
+  "original": "loi",
+  "translation": "закон",
+  "transcription": "[lwa]",
+  "audio_original": "",
+  "example_original": "La loi est la même pour tous.",
+  "example_translation": "Закон один для всех.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-preter-b157",
+  "original": "prêter",
+  "translation": "одалживать, давать на время",
+  "transcription": "[pʁe.te]",
+  "audio_original": "",
+  "example_original": "Peux-tu me prêter ton vélo ?",
+  "example_translation": "Можешь одолжить мне велосипед?",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a2-reflechir-b158",
+  "original": "réfléchir",
+  "translation": "размышлять, обдумывать",
+  "transcription": "[ʁe.fle.ʃiʁ]",
+  "audio_original": "",
+  "example_original": "Je dois réfléchir un peu.",
+  "example_translation": "Мне надо немного подумать.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-allo-b159",
+  "original": "allô",
+  "translation": "алло",
+  "transcription": "[a.lo]",
+  "audio_original": "",
+  "example_original": "Allô, qui est à l’appareil ?",
+  "example_translation": "Алло, кто у телефона?",
+  "part_of_speech": "interjection",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated"
+  ]
+ },
+ {
+  "id": "a1-me-b160",
+  "original": "me",
+  "translation": "меня, мне",
+  "transcription": "[mə]",
+  "audio_original": "",
+  "example_original": "Il me regarde.",
+  "example_translation": "Он смотрит на меня.",
+  "part_of_speech": "pronoun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a1-te-b161",
+  "original": "te",
+  "translation": "тебя, тебе",
+  "transcription": "[tə]",
+  "audio_original": "",
+  "example_original": "Je te téléphone ce soir.",
+  "example_translation": "Я позвоню тебе вечером.",
+  "part_of_speech": "pronoun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a1-se-b162",
+  "original": "se",
+  "translation": "себя, -ся",
+  "transcription": "[sə]",
+  "audio_original": "",
+  "example_original": "Il se lave les mains.",
+  "example_translation": "Он моет руки.",
+  "part_of_speech": "pronoun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-y-b163",
+  "original": "y",
+  "translation": "туда, там; об этом",
+  "transcription": "[i]",
+  "audio_original": "",
+  "example_original": "J’y vais demain.",
+  "example_translation": "Я иду туда завтра.",
+  "part_of_speech": "pronoun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-dont-b164",
+  "original": "dont",
+  "translation": "о котором, которого",
+  "transcription": "[dɔ̃]",
+  "audio_original": "",
+  "example_original": "Voici le livre dont je t’ai parlé.",
+  "example_translation": "Вот книга, о которой я тебе говорил.",
+  "part_of_speech": "pronoun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-lequel-b165",
+  "original": "lequel",
+  "translation": "который (из них)",
+  "transcription": "[lə.kɛl]",
+  "audio_original": "",
+  "example_original": "Lequel préfères-tu ?",
+  "example_translation": "Какой из них тебе больше нравится?",
+  "part_of_speech": "pronoun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "question"
+ },
+ {
+  "id": "a2-cela-b166",
+  "original": "cela",
+  "translation": "это",
+  "transcription": "[sə.la]",
+  "audio_original": "",
+  "example_original": "Cela ne change rien.",
+  "example_translation": "Это ничего не меняет.",
+  "part_of_speech": "pronoun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-ceci-b167",
+  "original": "ceci",
+  "translation": "это (вот это)",
+  "transcription": "[sə.si]",
+  "audio_original": "",
+  "example_original": "Goûte ceci, c’est délicieux.",
+  "example_translation": "Попробуй вот это, это очень вкусно.",
+  "part_of_speech": "pronoun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-etat-b168",
+  "original": "état",
+  "translation": "состояние; государство",
+  "transcription": "[e.ta]",
+  "audio_original": "",
+  "example_original": "La maison est en bon état.",
+  "example_translation": "Дом в хорошем состоянии.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-mort-b169",
+  "original": "mort",
+  "translation": "смерть",
+  "transcription": "[mɔʁ]",
+  "audio_original": "",
+  "example_original": "Il a peur de la mort.",
+  "example_translation": "Он боится смерти.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-point-b170",
+  "original": "point",
+  "translation": "точка; очко, пункт",
+  "transcription": "[pwɛ̃]",
+  "audio_original": "",
+  "example_original": "Mets un point à la fin de la phrase.",
+  "example_translation": "Поставь точку в конце предложения.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-coup-b171",
+  "original": "coup",
+  "translation": "удар",
+  "transcription": "[ku]",
+  "audio_original": "",
+  "example_original": "Il a donné un coup de pied dans la porte.",
+  "example_translation": "Он ударил ногой в дверь.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-societe-b172",
+  "original": "société",
+  "translation": "общество; компания",
+  "transcription": "[sɔ.sje.te]",
+  "audio_original": "",
+  "example_original": "La société change vite.",
+  "example_translation": "Общество быстро меняется.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "a2-entreprise-b173",
+  "original": "entreprise",
+  "translation": "предприятие, фирма",
+  "transcription": "[ɑ̃.tʁə.pʁiz]",
+  "audio_original": "",
+  "example_original": "Cette entreprise fabrique des meubles.",
+  "example_translation": "Это предприятие делает мебель.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "work"
+ },
+ {
+  "id": "b1-compagnie-b174",
+  "original": "compagnie",
+  "translation": "компания, общество (кого-то)",
+  "transcription": "[kɔ̃.pa.ɲi]",
+  "audio_original": "",
+  "example_original": "J’aime la compagnie de mes amis.",
+  "example_translation": "Я люблю общество своих друзей.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-ainsi-b175",
+  "original": "ainsi",
+  "translation": "так, таким образом",
+  "transcription": "[ɛ̃.si]",
+  "audio_original": "",
+  "example_original": "C’est ainsi que l’histoire finit.",
+  "example_translation": "Вот так заканчивается история.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-lors-de-b176",
+  "original": "lors de",
+  "translation": "во время, при",
+  "transcription": "[lɔʁ də]",
+  "audio_original": "",
+  "example_original": "Je l’ai rencontré lors d’un voyage.",
+  "example_translation": "Я познакомился с ним во время поездки.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "b1-saint-b177",
+  "original": "saint",
+  "translation": "святой",
+  "transcription": "[sɛ̃]",
+  "audio_original": "",
+  "example_original": "C’est un lieu saint pour les chrétiens.",
+  "example_translation": "Это святое место для христиан.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-tant-b178",
+  "original": "tant",
+  "translation": "столько, так сильно",
+  "transcription": "[tɑ̃]",
+  "audio_original": "",
+  "example_original": "J’ai tant de choses à faire !",
+  "example_translation": "У меня столько дел!",
+  "part_of_speech": "adverb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-autant-b179",
+  "original": "autant",
+  "translation": "столько же",
+  "transcription": "[o.tɑ̃]",
+  "audio_original": "",
+  "example_original": "Elle travaille autant que moi.",
+  "example_translation": "Она работает столько же, сколько я.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-parti-b180",
+  "original": "parti",
+  "translation": "партия (политическая)",
+  "transcription": "[paʁ.ti]",
+  "audio_original": "",
+  "example_original": "Il est membre d’un parti politique.",
+  "example_translation": "Он член политической партии.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "a2-national-b181",
+  "original": "national",
+  "translation": "национальный, государственный",
+  "transcription": "[na.sjɔ.nal]",
+  "audio_original": "",
+  "example_original": "Le 14 juillet est la fête nationale.",
+  "example_translation": "14 июля — национальный праздник.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "globe"
+ },
+ {
+  "id": "a1-ligne-b182",
+  "original": "ligne",
+  "translation": "линия, строка",
+  "transcription": "[liɲ]",
+  "audio_original": "",
+  "example_original": "Prenez la ligne 4 du métro.",
+  "example_translation": "Сядьте на четвёртую линию метро.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-nombre-b183",
+  "original": "nombre",
+  "translation": "число, количество",
+  "transcription": "[nɔ̃bʁ]",
+  "audio_original": "",
+  "example_original": "Quel est le nombre d’élèves ?",
+  "example_translation": "Каково число учеников?",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-nombreux-b184",
+  "original": "nombreux",
+  "translation": "многочисленный",
+  "transcription": "[nɔ̃.bʁø]",
+  "audio_original": "",
+  "example_original": "Les touristes sont nombreux en été.",
+  "example_translation": "Летом туристов много.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-moyen-b185",
+  "original": "moyen",
+  "translation": "средство, способ",
+  "transcription": "[mwa.jɛ̃]",
+  "audio_original": "",
+  "example_original": "Le vélo est un bon moyen de transport.",
+  "example_translation": "Велосипед — хорошее средство передвижения.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-moyenne-b186",
+  "original": "moyenne",
+  "translation": "среднее (значение)",
+  "transcription": "[mwa.jɛn]",
+  "audio_original": "",
+  "example_original": "En moyenne, je dors sept heures.",
+  "example_translation": "В среднем я сплю семь часов.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "neutral"
+ },
+ {
+  "id": "a2-president-b187",
+  "original": "président",
+  "translation": "президент, председатель",
+  "transcription": "[pʁe.zi.dɑ̃]",
+  "audio_original": "",
+  "example_original": "Le président parle à la télévision.",
+  "example_translation": "Президент выступает по телевизору.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-gouvernement-b188",
+  "original": "gouvernement",
+  "translation": "правительство",
+  "transcription": "[ɡu.vɛʁ.nə.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Le gouvernement a changé la loi.",
+  "example_translation": "Правительство изменило закон.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-ministre-b189",
+  "original": "ministre",
+  "translation": "министр",
+  "transcription": "[mi.nistʁ]",
+  "audio_original": "",
+  "example_original": "Le ministre visite une école.",
+  "example_translation": "Министр посещает школу.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "b1-ministere-b190",
+  "original": "ministère",
+  "translation": "министерство",
+  "transcription": "[mi.nis.tɛʁ]",
+  "audio_original": "",
+  "example_original": "Il travaille au ministère de la Santé.",
+  "example_translation": "Он работает в министерстве здравоохранения.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-depute-b191",
+  "original": "député",
+  "translation": "депутат",
+  "transcription": "[de.py.te]",
+  "audio_original": "",
+  "example_original": "Le député répond aux questions.",
+  "example_translation": "Депутат отвечает на вопросы.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-maire-b192",
+  "original": "maire",
+  "translation": "мэр",
+  "transcription": "[mɛʁ]",
+  "audio_original": "",
+  "example_original": "Le maire habite près d’ici.",
+  "example_translation": "Мэр живёт недалеко отсюда.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a1-centre-b193",
+  "original": "centre",
+  "translation": "центр",
+  "transcription": "[sɑ̃tʁ]",
+  "audio_original": "",
+  "example_original": "J’habite dans le centre de la ville.",
+  "example_translation": "Я живу в центре города.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-tour-b194",
+  "original": "tour",
+  "translation": "круг, прогулка; очередь",
+  "transcription": "[tuʁ]",
+  "audio_original": "",
+  "example_original": "On fait un tour en ville ?",
+  "example_translation": "Прогуляемся по городу?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-dieu-b195",
+  "original": "dieu",
+  "translation": "бог",
+  "transcription": "[djø]",
+  "audio_original": "",
+  "example_original": "Elle croit en Dieu.",
+  "example_translation": "Она верит в Бога.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-des-b196",
+  "original": "dès",
+  "translation": "с (самого), начиная с",
+  "transcription": "[dɛ]",
+  "audio_original": "",
+  "example_original": "Je commence dès demain.",
+  "example_translation": "Я начинаю уже завтра.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-face-b197",
+  "original": "face",
+  "translation": "лицо, сторона",
+  "transcription": "[fas]",
+  "audio_original": "",
+  "example_original": "Regarde l’autre face de la pièce.",
+  "example_translation": "Посмотри на другую сторону монеты.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-type-b198",
+  "original": "type",
+  "translation": "тип, вид",
+  "transcription": "[tip]",
+  "audio_original": "",
+  "example_original": "Quel type de musique aimes-tu ?",
+  "example_translation": "Какую музыку ты любишь?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-sorte-b199",
+  "original": "sorte",
+  "translation": "вид, сорт",
+  "transcription": "[sɔʁt]",
+  "audio_original": "",
+  "example_original": "Il y a plusieurs sortes de pain.",
+  "example_translation": "Есть несколько видов хлеба.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-espece-b200",
+  "original": "espèce",
+  "translation": "вид (животных), род",
+  "transcription": "[ɛs.pɛs]",
+  "audio_original": "",
+  "example_original": "Cette espèce d’oiseau est rare.",
+  "example_translation": "Этот вид птиц редкий.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-force-b201",
+  "original": "force",
+  "translation": "сила",
+  "transcription": "[fɔʁs]",
+  "audio_original": "",
+  "example_original": "Il a beaucoup de force.",
+  "example_translation": "У него много сил.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-membre-b202",
+  "original": "membre",
+  "translation": "член (группы), участник",
+  "transcription": "[mɑ̃bʁ]",
+  "audio_original": "",
+  "example_original": "Elle est membre du club.",
+  "example_translation": "Она член клуба.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "a2-etude-b203",
+  "original": "étude",
+  "translation": "исследование; учёба",
+  "transcription": "[e.tyd]",
+  "audio_original": "",
+  "example_original": "Elle fait des études de médecine.",
+  "example_translation": "Она учится на медика.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "book"
+ },
+ {
+  "id": "a2-region-b204",
+  "original": "région",
+  "translation": "регион, область",
+  "transcription": "[ʁe.ʒjɔ̃]",
+  "audio_original": "",
+  "example_original": "Cette région est très belle.",
+  "example_translation": "Этот регион очень красивый.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "b1-province-b205",
+  "original": "province",
+  "translation": "провинция",
+  "transcription": "[pʁɔ.vɛ̃s]",
+  "audio_original": "",
+  "example_original": "Ses parents vivent en province.",
+  "example_translation": "Его родители живут в провинции.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "b1-departement-b206",
+  "original": "département",
+  "translation": "департамент, отдел",
+  "transcription": "[de.paʁ.tə.mɑ̃]",
+  "audio_original": "",
+  "example_original": "La France a cent un départements.",
+  "example_translation": "Во Франции сто один департамент.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "b1-territoire-b207",
+  "original": "territoire",
+  "translation": "территория",
+  "transcription": "[tɛ.ʁi.twaʁ]",
+  "audio_original": "",
+  "example_original": "Le chat défend son territoire.",
+  "example_translation": "Кот защищает свою территорию.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "a2-zone-b208",
+  "original": "zone",
+  "translation": "зона, район",
+  "transcription": "[zon]",
+  "audio_original": "",
+  "example_original": "C’est une zone sans voitures.",
+  "example_translation": "Это зона без машин.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "b1-notamment-b209",
+  "original": "notamment",
+  "translation": "в частности, особенно",
+  "transcription": "[nɔ.ta.mɑ̃]",
+  "audio_original": "",
+  "example_original": "J’aime les fruits, notamment les pommes.",
+  "example_translation": "Я люблю фрукты, в частности яблоки.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-situation-b210",
+  "original": "situation",
+  "translation": "ситуация, положение",
+  "transcription": "[si.tɥa.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La situation est difficile.",
+  "example_translation": "Ситуация трудная.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-situe-b211",
+  "original": "situé",
+  "translation": "расположенный",
+  "transcription": "[si.tɥe]",
+  "audio_original": "",
+  "example_original": "L’hôtel est situé près de la gare.",
+  "example_translation": "Отель расположен рядом с вокзалом.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "map"
+ },
+ {
+  "id": "a2-art-b212",
+  "original": "art",
+  "translation": "искусство",
+  "transcription": "[aʁ]",
+  "audio_original": "",
+  "example_original": "Elle étudie l’art moderne.",
+  "example_translation": "Она изучает современное искусство.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-oeuvre-b213",
+  "original": "œuvre",
+  "translation": "произведение (искусства)",
+  "transcription": "[œvʁ]",
+  "audio_original": "",
+  "example_original": "C’est l’œuvre la plus connue du peintre.",
+  "example_translation": "Это самое известное произведение художника.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-base-b214",
+  "original": "base",
+  "translation": "основа, база",
+  "transcription": "[baz]",
+  "audio_original": "",
+  "example_original": "Le riz est la base du repas.",
+  "example_translation": "Рис — основа еды.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-action-b215",
+  "original": "action",
+  "translation": "действие",
+  "transcription": "[ak.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "J’aime les films d’action.",
+  "example_translation": "Я люблю боевики.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-acte-b216",
+  "original": "acte",
+  "translation": "поступок, акт",
+  "transcription": "[akt]",
+  "audio_original": "",
+  "example_original": "C’est un acte courageux.",
+  "example_translation": "Это смелый поступок.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-or-b217",
+  "original": "or",
+  "translation": "золото",
+  "transcription": "[ɔʁ]",
+  "audio_original": "",
+  "example_original": "Elle porte une bague en or.",
+  "example_translation": "Она носит золотое кольцо.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "money"
+ },
+ {
+  "id": "a2-second-b218",
+  "original": "second",
+  "translation": "второй (из двух)",
+  "transcription": "[sə.ɡɔ̃]",
+  "audio_original": "",
+  "example_original": "C’est son second enfant.",
+  "example_translation": "Это её второй ребёнок.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-deuxieme-b219",
+  "original": "deuxième",
+  "translation": "второй",
+  "transcription": "[dø.zjɛm]",
+  "audio_original": "",
+  "example_original": "Prenez la deuxième rue à gauche.",
+  "example_translation": "Сверните на вторую улицу налево.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-troisieme-b220",
+  "original": "troisième",
+  "translation": "третий",
+  "transcription": "[tʁwa.zjɛm]",
+  "audio_original": "",
+  "example_original": "Il habite au troisième étage.",
+  "example_translation": "Он живёт на третьем этаже.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-terme-b221",
+  "original": "terme",
+  "translation": "термин; срок",
+  "transcription": "[tɛʁm]",
+  "audio_original": "",
+  "example_original": "Je ne connais pas ce terme.",
+  "example_translation": "Я не знаю этого термина.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-mec-b222",
+  "original": "mec",
+  "translation": "парень, чувак (разг.)",
+  "transcription": "[mɛk]",
+  "audio_original": "",
+  "example_original": "C’est un mec sympa.",
+  "example_translation": "Он классный парень.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "b1-gars-b223",
+  "original": "gars",
+  "translation": "парень, малый (разг.)",
+  "transcription": "[ɡɑ]",
+  "audio_original": "",
+  "example_original": "C’est un gars du village.",
+  "example_translation": "Это парень из деревни.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "b1-afin-de-b224",
+  "original": "afin de",
+  "translation": "чтобы, с целью",
+  "transcription": "[a.fɛ̃ də]",
+  "audio_original": "",
+  "example_original": "Il travaille afin de gagner de l’argent.",
+  "example_translation": "Он работает, чтобы заработать деньги.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-activite-b225",
+  "original": "activité",
+  "translation": "занятие, деятельность",
+  "transcription": "[ak.ti.vi.te]",
+  "audio_original": "",
+  "example_original": "Quelle est ton activité préférée ?",
+  "example_translation": "Какое твоё любимое занятие?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-million-b226",
+  "original": "million",
+  "translation": "миллион",
+  "transcription": "[mi.ljɔ̃]",
+  "audio_original": "",
+  "example_original": "La ville a un million d’habitants.",
+  "example_translation": "В городе миллион жителей.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-source-b227",
+  "original": "source",
+  "translation": "источник",
+  "transcription": "[suʁs]",
+  "audio_original": "",
+  "example_original": "L’eau de la source est froide.",
+  "example_translation": "Вода из источника холодная.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-programme-b228",
+  "original": "programme",
+  "translation": "программа",
+  "transcription": "[pʁɔ.ɡʁam]",
+  "audio_original": "",
+  "example_original": "Quel est le programme de demain ?",
+  "example_translation": "Какая программа на завтра?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-joueur-b229",
+  "original": "joueur",
+  "translation": "игрок",
+  "transcription": "[ʒwœʁ]",
+  "audio_original": "",
+  "example_original": "C’est le meilleur joueur de l’équipe.",
+  "example_translation": "Это лучший игрок команды.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-emploi-b230",
+  "original": "emploi",
+  "translation": "работа, должность",
+  "transcription": "[ɑ̃.plwa]",
+  "audio_original": "",
+  "example_original": "Elle cherche un emploi.",
+  "example_translation": "Она ищет работу.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "work"
+ },
+ {
+  "id": "b1-peine-b231",
+  "original": "peine",
+  "translation": "горе; труд; наказание",
+  "transcription": "[pɛn]",
+  "audio_original": "",
+  "example_original": "Elle a de la peine.",
+  "example_translation": "Ей грустно.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-siecle-b232",
+  "original": "siècle",
+  "translation": "век, столетие",
+  "transcription": "[sjɛkl]",
+  "audio_original": "",
+  "example_original": "Cette église date du douzième siècle.",
+  "example_translation": "Эта церковь двенадцатого века.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "calendar"
+ },
+ {
+  "id": "a2-epoque-b233",
+  "original": "époque",
+  "translation": "эпоха, время",
+  "transcription": "[e.pɔk]",
+  "audio_original": "",
+  "example_original": "À cette époque, il n’y avait pas de téléphone.",
+  "example_translation": "В то время не было телефона.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "a2-periode-b234",
+  "original": "période",
+  "translation": "период",
+  "transcription": "[pe.ʁjɔd]",
+  "audio_original": "",
+  "example_original": "C’est une période difficile.",
+  "example_translation": "Это трудный период.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "a2-instant-b235",
+  "original": "instant",
+  "translation": "мгновение, миг",
+  "transcription": "[ɛ̃s.tɑ̃]",
+  "audio_original": "",
+  "example_original": "Attendez un instant.",
+  "example_translation": "Подождите минутку.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "a2-population-b236",
+  "original": "population",
+  "translation": "население",
+  "transcription": "[pɔ.py.la.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La population de la ville augmente.",
+  "example_translation": "Население города растёт.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "a2-peuple-b237",
+  "original": "peuple",
+  "translation": "народ",
+  "transcription": "[pœpl]",
+  "audio_original": "",
+  "example_original": "Le peuple a choisi.",
+  "example_translation": "Народ сделал выбор.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-nation-b238",
+  "original": "nation",
+  "translation": "нация, страна",
+  "transcription": "[na.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "Toute la nation regarde le match.",
+  "example_translation": "Вся страна смотрит матч.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "globe"
+ },
+ {
+  "id": "a2-rencontre-b239",
+  "original": "rencontre",
+  "translation": "встреча",
+  "transcription": "[ʁɑ̃.kɔ̃tʁ]",
+  "audio_original": "",
+  "example_original": "Notre rencontre a été un hasard.",
+  "example_translation": "Наша встреча была случайной.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-rejoindre-b240",
+  "original": "rejoindre",
+  "translation": "присоединиться, встретиться",
+  "transcription": "[ʁə.ʒwɛ̃dʁ]",
+  "audio_original": "",
+  "example_original": "Je te rejoins au café.",
+  "example_translation": "Я подойду к тебе в кафе.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "walk"
+ },
+ {
+  "id": "a2-objet-b241",
+  "original": "objet",
+  "translation": "предмет, вещь",
+  "transcription": "[ɔb.ʒɛ]",
+  "audio_original": "",
+  "example_original": "Cet objet est très vieux.",
+  "example_translation": "Этот предмет очень старый.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-suivant-b242",
+  "original": "suivant",
+  "translation": "следующий (по порядку)",
+  "transcription": "[sɥi.vɑ̃]",
+  "audio_original": "",
+  "example_original": "Tournez à la page suivante.",
+  "example_translation": "Откройте следующую страницу.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-precedent-b243",
+  "original": "précédent",
+  "translation": "предыдущий",
+  "transcription": "[pʁe.se.dɑ̃]",
+  "audio_original": "",
+  "example_original": "Regarde la page précédente.",
+  "example_translation": "Посмотри на предыдущую страницу.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-importer-b244",
+  "original": "importer",
+  "translation": "иметь значение; импортировать",
+  "transcription": "[ɛ̃.pɔʁ.te]",
+  "audio_original": "",
+  "example_original": "Peu importe le prix.",
+  "example_translation": "Цена не важна.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "neutral"
+ },
+ {
+  "id": "a2-club-b245",
+  "original": "club",
+  "translation": "клуб",
+  "transcription": "[klœb]",
+  "audio_original": "",
+  "example_original": "Il joue dans un club de football.",
+  "example_translation": "Он играет в футбольном клубе.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-mouvement-b246",
+  "original": "mouvement",
+  "translation": "движение",
+  "transcription": "[muv.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Fais un mouvement lent.",
+  "example_translation": "Сделай медленное движение.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-culture-b247",
+  "original": "culture",
+  "translation": "культура",
+  "transcription": "[kyl.tyʁ]",
+  "audio_original": "",
+  "example_original": "J’aime la culture japonaise.",
+  "example_translation": "Я люблю японскую культуру.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-roi-b248",
+  "original": "roi",
+  "translation": "король",
+  "transcription": "[ʁwa]",
+  "audio_original": "",
+  "example_original": "Le roi vit dans un château.",
+  "example_translation": "Король живёт в замке.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-armee-b249",
+  "original": "armée",
+  "translation": "армия",
+  "transcription": "[aʁ.me]",
+  "audio_original": "",
+  "example_original": "Son frère est dans l’armée.",
+  "example_translation": "Его брат в армии.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "shield"
+ },
+ {
+  "id": "b1-militaire-b250",
+  "original": "militaire",
+  "translation": "военный",
+  "transcription": "[mi.li.tɛʁ]",
+  "audio_original": "",
+  "example_original": "Il porte un uniforme militaire.",
+  "example_translation": "Он носит военную форму.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "shield"
+ },
+ {
+  "id": "a2-arme-b251",
+  "original": "arme",
+  "translation": "оружие",
+  "transcription": "[aʁm]",
+  "audio_original": "",
+  "example_original": "La police a trouvé une arme.",
+  "example_translation": "Полиция нашла оружие.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-combat-b252",
+  "original": "combat",
+  "translation": "бой, борьба",
+  "transcription": "[kɔ̃.ba]",
+  "audio_original": "",
+  "example_original": "Le combat a duré dix minutes.",
+  "example_translation": "Бой длился десять минут.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-attaque-b253",
+  "original": "attaque",
+  "translation": "атака, нападение",
+  "transcription": "[a.tak]",
+  "audio_original": "",
+  "example_original": "L’attaque a commencé la nuit.",
+  "example_translation": "Нападение началось ночью.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-defense-b254",
+  "original": "défense",
+  "translation": "защита; запрет",
+  "transcription": "[de.fɑ̃s]",
+  "audio_original": "",
+  "example_original": "La défense de l’équipe est solide.",
+  "example_translation": "Защита у команды крепкая.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "shield"
+ },
+ {
+  "id": "a2-proteger-b255",
+  "original": "protéger",
+  "translation": "защищать",
+  "transcription": "[pʁɔ.te.ʒe]",
+  "audio_original": "",
+  "example_original": "Le casque protège la tête.",
+  "example_translation": "Шлем защищает голову.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "shield"
+ },
+ {
+  "id": "a2-victoire-b256",
+  "original": "victoire",
+  "translation": "победа",
+  "transcription": "[vik.twaʁ]",
+  "audio_original": "",
+  "example_original": "Quelle belle victoire !",
+  "example_translation": "Какая красивая победа!",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "b1-victime-b257",
+  "original": "victime",
+  "translation": "жертва, пострадавший",
+  "transcription": "[vik.tim]",
+  "audio_original": "",
+  "example_original": "La victime est à l’hôpital.",
+  "example_translation": "Пострадавший в больнице.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-battre-b258",
+  "original": "battre",
+  "translation": "бить; побеждать",
+  "transcription": "[batʁ]",
+  "audio_original": "",
+  "example_original": "Il m’a battu aux échecs.",
+  "example_translation": "Он обыграл меня в шахматы.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-tuer-b259",
+  "original": "tuer",
+  "translation": "убивать",
+  "transcription": "[tɥe]",
+  "audio_original": "",
+  "example_original": "Le chat a tué une souris.",
+  "example_translation": "Кот убил мышь.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-violence-b260",
+  "original": "violence",
+  "translation": "насилие, жестокость",
+  "transcription": "[vjɔ.lɑ̃s]",
+  "audio_original": "",
+  "example_original": "Je déteste la violence.",
+  "example_translation": "Я ненавижу насилие.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-crise-b261",
+  "original": "crise",
+  "translation": "кризис; приступ",
+  "transcription": "[kʁiz]",
+  "audio_original": "",
+  "example_original": "Le pays traverse une crise.",
+  "example_translation": "Страна переживает кризис.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-interieur-b262",
+  "original": "intérieur",
+  "translation": "внутренняя часть",
+  "transcription": "[ɛ̃.te.ʁjœʁ]",
+  "audio_original": "",
+  "example_original": "L’intérieur de la maison est chaud.",
+  "example_translation": "Внутри дома тепло.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-exterieur-b263",
+  "original": "extérieur",
+  "translation": "наружная часть, улица",
+  "transcription": "[ɛks.te.ʁjœʁ]",
+  "audio_original": "",
+  "example_original": "On mange à l’extérieur ?",
+  "example_translation": "Поедим на улице?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-prive-b264",
+  "original": "privé",
+  "translation": "частный, личный",
+  "transcription": "[pʁi.ve]",
+  "audio_original": "",
+  "example_original": "C’est une plage privée.",
+  "example_translation": "Это частный пляж.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-environ-b265",
+  "original": "environ",
+  "translation": "примерно, около",
+  "transcription": "[ɑ̃.vi.ʁɔ̃]",
+  "audio_original": "",
+  "example_original": "Il y a environ vingt personnes.",
+  "example_translation": "Там примерно двадцать человек.",
+  "part_of_speech": "adverb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-d-abord-b266",
+  "original": "d'abord",
+  "translation": "сначала, прежде всего",
+  "transcription": "[da.bɔʁ]",
+  "audio_original": "",
+  "example_original": "D’abord, je bois un café.",
+  "example_translation": "Сначала я пью кофе.",
+  "part_of_speech": "adverb",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-fond-b267",
+  "original": "fond",
+  "translation": "дно; глубина",
+  "transcription": "[fɔ̃]",
+  "audio_original": "",
+  "example_original": "La clé est au fond du sac.",
+  "example_translation": "Ключ на дне сумки.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-bout-b268",
+  "original": "bout",
+  "translation": "конец, край; кусок",
+  "transcription": "[bu]",
+  "audio_original": "",
+  "example_original": "La poste est au bout de la rue.",
+  "example_translation": "Почта в конце улицы.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-bord-b269",
+  "original": "bord",
+  "translation": "край, берег",
+  "transcription": "[bɔʁ]",
+  "audio_original": "",
+  "example_original": "Nous dormons au bord de la mer.",
+  "example_translation": "Мы ночуем на берегу моря.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "beach"
+ },
+ {
+  "id": "a2-cote-b270",
+  "original": "côte",
+  "translation": "побережье; ребро",
+  "transcription": "[kot]",
+  "audio_original": "",
+  "example_original": "La côte est très belle ici.",
+  "example_translation": "Побережье здесь очень красивое.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "beach"
+ },
+ {
+  "id": "a2-limite-b271",
+  "original": "limite",
+  "translation": "предел, граница",
+  "transcription": "[li.mit]",
+  "audio_original": "",
+  "example_original": "Il y a une limite de vitesse.",
+  "example_translation": "Есть ограничение скорости.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-present-b272",
+  "original": "présent",
+  "translation": "присутствующий",
+  "transcription": "[pʁe.zɑ̃]",
+  "audio_original": "",
+  "example_original": "Tous les élèves sont présents.",
+  "example_translation": "Все ученики присутствуют.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-presence-b273",
+  "original": "présence",
+  "translation": "присутствие",
+  "transcription": "[pʁe.zɑ̃s]",
+  "audio_original": "",
+  "example_original": "Ta présence me fait plaisir.",
+  "example_translation": "Мне приятно твоё присутствие.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-futur-b274",
+  "original": "futur",
+  "translation": "будущее",
+  "transcription": "[fy.tyʁ]",
+  "audio_original": "",
+  "example_original": "Je pense souvent au futur.",
+  "example_translation": "Я часто думаю о будущем.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-desormais-b275",
+  "original": "désormais",
+  "translation": "отныне, теперь",
+  "transcription": "[de.zɔʁ.mɛ]",
+  "audio_original": "",
+  "example_original": "Désormais, je me lève tôt.",
+  "example_translation": "Отныне я встаю рано.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-mode-b276",
+  "original": "mode",
+  "translation": "мода",
+  "transcription": "[mɔd]",
+  "audio_original": "",
+  "example_original": "Elle aime la mode.",
+  "example_translation": "Она любит моду.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-style-b277",
+  "original": "style",
+  "translation": "стиль",
+  "transcription": "[stil]",
+  "audio_original": "",
+  "example_original": "J’aime ton style.",
+  "example_translation": "Мне нравится твой стиль.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-modele-b278",
+  "original": "modèle",
+  "translation": "модель, образец",
+  "transcription": "[mɔ.dɛl]",
+  "audio_original": "",
+  "example_original": "C’est le dernier modèle de voiture.",
+  "example_translation": "Это последняя модель машины.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-marque-b279",
+  "original": "marque",
+  "translation": "марка, бренд; след",
+  "transcription": "[maʁk]",
+  "audio_original": "",
+  "example_original": "Quelle marque de chaussures préfères-tu ?",
+  "example_translation": "Какую марку обуви ты предпочитаешь?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-marquer-b280",
+  "original": "marquer",
+  "translation": "отмечать; забивать (гол)",
+  "transcription": "[maʁ.ke]",
+  "audio_original": "",
+  "example_original": "Marque ton nom ici.",
+  "example_translation": "Напиши здесь своё имя.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "write"
+ },
+ {
+  "id": "a2-origine-b281",
+  "original": "origine",
+  "translation": "происхождение, начало",
+  "transcription": "[ɔ.ʁi.ʒin]",
+  "audio_original": "",
+  "example_original": "Il est d’origine italienne.",
+  "example_translation": "Он итальянского происхождения.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-marche-b282",
+  "original": "marche",
+  "translation": "ходьба; ступенька",
+  "transcription": "[maʁʃ]",
+  "audio_original": "",
+  "example_original": "La marche est bonne pour la santé.",
+  "example_translation": "Ходьба полезна для здоровья.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "walk"
+ },
+ {
+  "id": "a2-course-b283",
+  "original": "course",
+  "translation": "бег, гонка",
+  "transcription": "[kuʁs]",
+  "audio_original": "",
+  "example_original": "Il a gagné la course.",
+  "example_translation": "Он выиграл гонку.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "walk"
+ },
+ {
+  "id": "a2-esprit-b284",
+  "original": "esprit",
+  "translation": "ум, дух",
+  "transcription": "[ɛs.pʁi]",
+  "audio_original": "",
+  "example_original": "Une idée me vient à l’esprit.",
+  "example_translation": "Мне приходит в голову мысль.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "idea"
+ },
+ {
+  "id": "b1-garde-b285",
+  "original": "garde",
+  "translation": "охрана; дежурство",
+  "transcription": "[ɡaʁd]",
+  "audio_original": "",
+  "example_original": "Le chien monte la garde.",
+  "example_translation": "Собака несёт охрану.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "shield"
+ },
+ {
+  "id": "a2-scene-b286",
+  "original": "scène",
+  "translation": "сцена",
+  "transcription": "[sɛn]",
+  "audio_original": "",
+  "example_original": "Les acteurs sont sur scène.",
+  "example_translation": "Актёры на сцене.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "eye"
+ },
+ {
+  "id": "a2-role-b287",
+  "original": "rôle",
+  "translation": "роль",
+  "transcription": "[ʁol]",
+  "audio_original": "",
+  "example_original": "Elle joue le rôle de la reine.",
+  "example_translation": "Она играет роль королевы.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-personnage-b288",
+  "original": "personnage",
+  "translation": "персонаж",
+  "transcription": "[pɛʁ.sɔ.naʒ]",
+  "audio_original": "",
+  "example_original": "C’est mon personnage préféré.",
+  "example_translation": "Это мой любимый персонаж.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-proche-b289",
+  "original": "proche",
+  "translation": "близкий",
+  "transcription": "[pʁɔʃ]",
+  "audio_original": "",
+  "example_original": "La gare est proche de l’hôtel.",
+  "example_translation": "Вокзал близко от отеля.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-aupres-de-b290",
+  "original": "auprès de",
+  "translation": "возле, у, при",
+  "transcription": "[o.pʁɛ də]",
+  "audio_original": "",
+  "example_original": "Elle reste auprès de sa mère.",
+  "example_translation": "Она остаётся возле матери.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-se-marier-b291",
+  "original": "se marier",
+  "translation": "жениться, выходить замуж",
+  "transcription": "[sə ma.ʁje]",
+  "audio_original": "",
+  "example_original": "Ils vont se marier en juin.",
+  "example_translation": "Они поженятся в июне.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "heart"
+ },
+ {
+  "id": "b1-manque-b292",
+  "original": "manque",
+  "translation": "нехватка",
+  "transcription": "[mɑ̃k]",
+  "audio_original": "",
+  "example_original": "Le manque de sommeil est dangereux.",
+  "example_translation": "Нехватка сна опасна.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-a-propos-de-b293",
+  "original": "à propos de",
+  "translation": "насчёт, по поводу",
+  "transcription": "[a pʁɔ.po də]",
+  "audio_original": "",
+  "example_original": "J’ai une question à propos de ce livre.",
+  "example_translation": "У меня вопрос насчёт этой книги.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "speech"
+ },
+ {
+  "id": "b1-election-b294",
+  "original": "élection",
+  "translation": "выборы",
+  "transcription": "[e.lɛk.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "L’élection a lieu dimanche.",
+  "example_translation": "Выборы пройдут в воскресенье.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-voter-b295",
+  "original": "voter",
+  "translation": "голосовать",
+  "transcription": "[vɔ.te]",
+  "audio_original": "",
+  "example_original": "Je vote pour la première fois.",
+  "example_translation": "Я голосую впервые.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "neutral"
+ },
+ {
+  "id": "b1-candidat-b296",
+  "original": "candidat",
+  "translation": "кандидат",
+  "transcription": "[kɑ̃.di.da]",
+  "audio_original": "",
+  "example_original": "Il y a trois candidats.",
+  "example_translation": "Есть три кандидата.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-campagne-b297",
+  "original": "campagne",
+  "translation": "деревня, сельская местность; кампания",
+  "transcription": "[kɑ̃.paɲ]",
+  "audio_original": "",
+  "example_original": "Mes parents habitent à la campagne.",
+  "example_translation": "Мои родители живут за городом.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "tree"
+ },
+ {
+  "id": "a1-allemand-b298",
+  "original": "allemand",
+  "translation": "немецкий",
+  "transcription": "[al.mɑ̃]",
+  "audio_original": "",
+  "example_original": "J’ai une voiture allemande.",
+  "example_translation": "У меня немецкая машина.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-russe-b299",
+  "original": "russe",
+  "translation": "русский, российский",
+  "transcription": "[ʁys]",
+  "audio_original": "",
+  "example_original": "Elle apprend la langue russe.",
+  "example_translation": "Она учит русский язык.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-chinois-b300",
+  "original": "chinois",
+  "translation": "китайский",
+  "transcription": "[ʃi.nwa]",
+  "audio_original": "",
+  "example_original": "On mange dans un restaurant chinois ?",
+  "example_translation": "Поедим в китайском ресторане?",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-production-b301",
+  "original": "production",
+  "translation": "производство",
+  "transcription": "[pʁɔ.dyk.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La production de lait augmente.",
+  "example_translation": "Производство молока растёт.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-produire-b302",
+  "original": "produire",
+  "translation": "производить",
+  "transcription": "[pʁɔ.dɥiʁ]",
+  "audio_original": "",
+  "example_original": "Cette région produit du vin.",
+  "example_translation": "Этот регион производит вино.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-industrie-b303",
+  "original": "industrie",
+  "translation": "промышленность",
+  "transcription": "[ɛ̃.dys.tʁi]",
+  "audio_original": "",
+  "example_original": "L’industrie de la mode est à Paris.",
+  "example_translation": "Индустрия моды находится в Париже.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-commerce-b304",
+  "original": "commerce",
+  "translation": "торговля; магазин",
+  "transcription": "[kɔ.mɛʁs]",
+  "audio_original": "",
+  "example_original": "Il y a des petits commerces dans ma rue.",
+  "example_translation": "На моей улице есть маленькие магазины.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "money"
+ },
+ {
+  "id": "b1-construction-b305",
+  "original": "construction",
+  "translation": "строительство, постройка",
+  "transcription": "[kɔ̃s.tʁyk.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La construction du pont dure deux ans.",
+  "example_translation": "Строительство моста длится два года.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "house"
+ },
+ {
+  "id": "b1-creation-b306",
+  "original": "création",
+  "translation": "создание",
+  "transcription": "[kʁe.a.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La création du club date de 1950.",
+  "example_translation": "Клуб создан в 1950 году.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-etablir-b307",
+  "original": "établir",
+  "translation": "устанавливать",
+  "transcription": "[e.ta.bliʁ]",
+  "audio_original": "",
+  "example_original": "Il faut établir des règles.",
+  "example_translation": "Нужно установить правила.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-etablissement-b308",
+  "original": "établissement",
+  "translation": "заведение, учреждение",
+  "transcription": "[e.ta.blis.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Cet établissement accueille mille élèves.",
+  "example_translation": "В этом учебном заведении учится тысяча учеников.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-constituer-b309",
+  "original": "constituer",
+  "translation": "составлять, образовывать",
+  "transcription": "[kɔ̃s.ti.tɥe]",
+  "audio_original": "",
+  "example_original": "Onze joueurs constituent une équipe.",
+  "example_translation": "Одиннадцать игроков составляют команду.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-former-b310",
+  "original": "former",
+  "translation": "образовывать; обучать",
+  "transcription": "[fɔʁ.me]",
+  "audio_original": "",
+  "example_original": "Les enfants forment un cercle.",
+  "example_translation": "Дети образуют круг.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-pire-b311",
+  "original": "pire",
+  "translation": "худший, хуже",
+  "transcription": "[piʁ]",
+  "audio_original": "",
+  "example_original": "C’est la pire journée de l’année.",
+  "example_translation": "Это худший день в году.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-reprendre-b312",
+  "original": "reprendre",
+  "translation": "взять снова; возобновить",
+  "transcription": "[ʁə.pʁɑ̃dʁ]",
+  "audio_original": "",
+  "example_original": "Tu veux reprendre du gâteau ?",
+  "example_translation": "Хочешь ещё пирога?",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-mondial-b313",
+  "original": "mondial",
+  "translation": "мировой",
+  "transcription": "[mɔ̃.djal]",
+  "audio_original": "",
+  "example_original": "C’est un succès mondial.",
+  "example_translation": "Это мировой успех.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "globe"
+ },
+ {
+  "id": "b1-superieur-b314",
+  "original": "supérieur",
+  "translation": "верхний; высший",
+  "transcription": "[sy.pe.ʁjœʁ]",
+  "audio_original": "",
+  "example_original": "La chambre est à l’étage supérieur.",
+  "example_translation": "Комната на верхнем этаже.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "neutral"
+ },
+ {
+  "id": "b1-eleve-b315",
+  "original": "élevé",
+  "translation": "высокий (о цене, уровне)",
+  "transcription": "[el.ve]",
+  "audio_original": "",
+  "example_original": "Le prix est trop élevé.",
+  "example_translation": "Цена слишком высокая.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-charge-b316",
+  "original": "charge",
+  "translation": "груз, нагрузка; обязанность",
+  "transcription": "[ʃaʁʒ]",
+  "audio_original": "",
+  "example_original": "Le camion porte une lourde charge.",
+  "example_translation": "Грузовик везёт тяжёлый груз.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-total-b317",
+  "original": "total",
+  "translation": "общий, полный",
+  "transcription": "[tɔ.tal]",
+  "audio_original": "",
+  "example_original": "Le prix total est de vingt euros.",
+  "example_translation": "Общая цена — двадцать евро.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-entier-b318",
+  "original": "entier",
+  "translation": "целый, весь",
+  "transcription": "[ɑ̃.tje]",
+  "audio_original": "",
+  "example_original": "J’ai mangé un gâteau entier.",
+  "example_translation": "Я съел целый торт.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-coupe-b319",
+  "original": "coupe",
+  "translation": "кубок; стрижка",
+  "transcription": "[kup]",
+  "audio_original": "",
+  "example_original": "L’équipe a gagné la coupe.",
+  "example_translation": "Команда выиграла кубок.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "a2-finale-b320",
+  "original": "finale",
+  "translation": "финал",
+  "transcription": "[fi.nal]",
+  "audio_original": "",
+  "example_original": "La finale est ce soir.",
+  "example_translation": "Финал сегодня вечером.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "a2-champion-b321",
+  "original": "champion",
+  "translation": "чемпион",
+  "transcription": "[ʃɑ̃.pjɔ̃]",
+  "audio_original": "",
+  "example_original": "Il est champion du monde.",
+  "example_translation": "Он чемпион мира.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "a2-science-b322",
+  "original": "science",
+  "translation": "наука",
+  "transcription": "[sjɑ̃s]",
+  "audio_original": "",
+  "example_original": "Elle aime la science.",
+  "example_translation": "Она любит науку.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "book"
+ },
+ {
+  "id": "b1-scientifique-b323",
+  "original": "scientifique",
+  "translation": "научный",
+  "transcription": "[sjɑ̃.ti.fik]",
+  "audio_original": "",
+  "example_original": "C’est une découverte scientifique.",
+  "example_translation": "Это научное открытие.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-physique-b324",
+  "original": "physique",
+  "translation": "физический",
+  "transcription": "[fi.zik]",
+  "audio_original": "",
+  "example_original": "L’exercice physique est important.",
+  "example_translation": "Физические упражнения важны.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-occuper-b325",
+  "original": "occuper",
+  "translation": "занимать",
+  "transcription": "[ɔ.ky.pe]",
+  "audio_original": "",
+  "example_original": "Le lit occupe toute la chambre.",
+  "example_translation": "Кровать занимает всю комнату.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-espace-b326",
+  "original": "espace",
+  "translation": "пространство, место; космос",
+  "transcription": "[ɛs.pas]",
+  "audio_original": "",
+  "example_original": "Il n’y a pas assez d’espace ici.",
+  "example_translation": "Здесь мало места.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "globe"
+ },
+ {
+  "id": "b1-justice-b327",
+  "original": "justice",
+  "translation": "справедливость; правосудие",
+  "transcription": "[ʒys.tis]",
+  "audio_original": "",
+  "example_original": "Le peuple demande la justice.",
+  "example_translation": "Народ требует справедливости.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-juge-b328",
+  "original": "juge",
+  "translation": "судья",
+  "transcription": "[ʒyʒ]",
+  "audio_original": "",
+  "example_original": "Le juge écoute les deux hommes.",
+  "example_translation": "Судья слушает обоих мужчин.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-avocat-b329",
+  "original": "avocat",
+  "translation": "адвокат; авокадо",
+  "transcription": "[a.vɔ.ka]",
+  "audio_original": "",
+  "example_original": "Mon avocat va m’aider.",
+  "example_translation": "Мой адвокат мне поможет.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "a2-prison-b330",
+  "original": "prison",
+  "translation": "тюрьма",
+  "transcription": "[pʁi.zɔ̃]",
+  "audio_original": "",
+  "example_original": "Il a passé deux ans en prison.",
+  "example_translation": "Он провёл два года в тюрьме.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-enquete-b331",
+  "original": "enquête",
+  "translation": "расследование; опрос",
+  "transcription": "[ɑ̃.kɛt]",
+  "audio_original": "",
+  "example_original": "La police fait une enquête.",
+  "example_translation": "Полиция ведёт расследование.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "search"
+ },
+ {
+  "id": "b1-preuve-b332",
+  "original": "preuve",
+  "translation": "доказательство",
+  "transcription": "[pʁœv]",
+  "audio_original": "",
+  "example_original": "Tu as une preuve ?",
+  "example_translation": "У тебя есть доказательство?",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-agent-b333",
+  "original": "agent",
+  "translation": "агент, служащий",
+  "transcription": "[a.ʒɑ̃]",
+  "audio_original": "",
+  "example_original": "Un agent de police règle la circulation.",
+  "example_translation": "Полицейский регулирует движение.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "b1-element-b334",
+  "original": "élément",
+  "translation": "элемент, часть",
+  "transcription": "[e.le.mɑ̃]",
+  "audio_original": "",
+  "example_original": "C’est un élément important.",
+  "example_translation": "Это важный элемент.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-detail-b335",
+  "original": "détail",
+  "translation": "деталь, подробность",
+  "transcription": "[de.taj]",
+  "audio_original": "",
+  "example_original": "Raconte-moi tous les détails.",
+  "example_translation": "Расскажи мне все подробности.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-naturel-b336",
+  "original": "naturel",
+  "translation": "природный, естественный",
+  "transcription": "[na.ty.ʁɛl]",
+  "audio_original": "",
+  "example_original": "C’est un produit naturel.",
+  "example_translation": "Это натуральный продукт.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "leaf"
+ },
+ {
+  "id": "a2-passage-b337",
+  "original": "passage",
+  "translation": "проход, переход; отрывок",
+  "transcription": "[pa.saʒ]",
+  "audio_original": "",
+  "example_original": "Il y a un passage entre les maisons.",
+  "example_translation": "Между домами есть проход.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "route"
+ },
+ {
+  "id": "a2-annonce-b338",
+  "original": "annonce",
+  "translation": "объявление",
+  "transcription": "[a.nɔ̃s]",
+  "audio_original": "",
+  "example_original": "J’ai lu ton annonce sur Internet.",
+  "example_translation": "Я прочитал твоё объявление в интернете.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "speech"
+ },
+ {
+  "id": "a2-operation-b339",
+  "original": "opération",
+  "translation": "операция",
+  "transcription": "[ɔ.pe.ʁa.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "Son opération s’est bien passée.",
+  "example_translation": "Его операция прошла хорошо.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-sauf-b340",
+  "original": "sauf",
+  "translation": "кроме",
+  "transcription": "[sof]",
+  "audio_original": "",
+  "example_original": "Tout le monde est là, sauf Paul.",
+  "example_translation": "Все здесь, кроме Поля.",
+  "part_of_speech": "preposition",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-cour-b341",
+  "original": "cour",
+  "translation": "двор; суд",
+  "transcription": "[kuʁ]",
+  "audio_original": "",
+  "example_original": "Les enfants jouent dans la cour.",
+  "example_translation": "Дети играют во дворе.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-durant-b342",
+  "original": "durant",
+  "translation": "в течение, во время",
+  "transcription": "[dy.ʁɑ̃]",
+  "audio_original": "",
+  "example_original": "Il a plu durant la nuit.",
+  "example_translation": "Ночью шёл дождь.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "a2-plupart-b343",
+  "original": "plupart",
+  "translation": "большинство",
+  "transcription": "[ply.paʁ]",
+  "audio_original": "",
+  "example_original": "La plupart des gens aiment la musique.",
+  "example_translation": "Большинство людей любят музыку.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-majorite-b344",
+  "original": "majorité",
+  "translation": "большинство; совершеннолетие",
+  "transcription": "[ma.ʒɔ.ʁi.te]",
+  "audio_original": "",
+  "example_original": "La majorité a dit oui.",
+  "example_translation": "Большинство сказало «да».",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "a2-moitie-b345",
+  "original": "moitié",
+  "translation": "половина",
+  "transcription": "[mwa.tje]",
+  "audio_original": "",
+  "example_original": "Je mange la moitié de la pizza.",
+  "example_translation": "Я ем половину пиццы.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-demi-b346",
+  "original": "demi",
+  "translation": "половина, пол-",
+  "transcription": "[də.mi]",
+  "audio_original": "",
+  "example_original": "Il est deux heures et demie.",
+  "example_translation": "Сейчас половина третьего.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-double-b347",
+  "original": "double",
+  "translation": "двойной",
+  "transcription": "[dubl]",
+  "audio_original": "",
+  "example_original": "Je voudrais un café double.",
+  "example_translation": "Я хотел бы двойной кофе.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-mission-b348",
+  "original": "mission",
+  "translation": "миссия, задание",
+  "transcription": "[mi.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "Ta mission est simple.",
+  "example_translation": "Твоё задание простое.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-mener-b349",
+  "original": "mener",
+  "translation": "вести",
+  "transcription": "[mə.ne]",
+  "audio_original": "",
+  "example_original": "Cette route mène à la mer.",
+  "example_translation": "Эта дорога ведёт к морю.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "route"
+ },
+ {
+  "id": "b1-suffire-b350",
+  "original": "suffire",
+  "translation": "быть достаточным, хватать",
+  "transcription": "[sy.fiʁ]",
+  "audio_original": "",
+  "example_original": "Ça suffit !",
+  "example_translation": "Хватит!",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-courant-b351",
+  "original": "courant",
+  "translation": "ток; течение",
+  "transcription": "[ku.ʁɑ̃]",
+  "audio_original": "",
+  "example_original": "Il n’y a plus de courant.",
+  "example_translation": "Электричества больше нет.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "lamp"
+ },
+ {
+  "id": "a2-lancer-b352",
+  "original": "lancer",
+  "translation": "бросать; запускать",
+  "transcription": "[lɑ̃.se]",
+  "audio_original": "",
+  "example_original": "Lance-moi la balle !",
+  "example_translation": "Брось мне мяч!",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-impression-b353",
+  "original": "impression",
+  "translation": "впечатление",
+  "transcription": "[ɛ̃.pʁɛ.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "J’ai l’impression de te connaître.",
+  "example_translation": "Мне кажется, что я тебя знаю.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-sentiment-b354",
+  "original": "sentiment",
+  "translation": "чувство",
+  "transcription": "[sɑ̃.ti.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Il cache ses sentiments.",
+  "example_translation": "Он скрывает свои чувства.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "heart"
+ },
+ {
+  "id": "b1-hors-b355",
+  "original": "hors",
+  "translation": "вне, за пределами",
+  "transcription": "[ɔʁ]",
+  "audio_original": "",
+  "example_original": "L’ascenseur est hors service.",
+  "example_translation": "Лифт не работает.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-republique-b356",
+  "original": "république",
+  "translation": "республика",
+  "transcription": "[ʁe.py.blik]",
+  "audio_original": "",
+  "example_original": "La France est une république.",
+  "example_translation": "Франция — республика.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-commission-b357",
+  "original": "commission",
+  "translation": "комиссия",
+  "transcription": "[kɔ.mi.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "La commission se réunit jeudi.",
+  "example_translation": "Комиссия собирается в четверг.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-assemblee-b358",
+  "original": "assemblée",
+  "translation": "собрание, ассамблея",
+  "transcription": "[a.sɑ̃.ble]",
+  "audio_original": "",
+  "example_original": "L’assemblée vote la loi.",
+  "example_translation": "Собрание голосует за закон.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-union-b359",
+  "original": "union",
+  "translation": "союз",
+  "transcription": "[y.njɔ̃]",
+  "audio_original": "",
+  "example_original": "L’Union européenne a vingt-sept pays.",
+  "example_translation": "В Европейском союзе двадцать семь стран.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-unite-b360",
+  "original": "unité",
+  "translation": "единица; единство",
+  "transcription": "[y.ni.te]",
+  "audio_original": "",
+  "example_original": "Le mètre est une unité de mesure.",
+  "example_translation": "Метр — единица измерения.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-unique-b361",
+  "original": "unique",
+  "translation": "единственный, уникальный",
+  "transcription": "[y.nik]",
+  "audio_original": "",
+  "example_original": "Il est fils unique.",
+  "example_translation": "Он единственный сын.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-realite-b362",
+  "original": "réalité",
+  "translation": "реальность",
+  "transcription": "[ʁe.a.li.te]",
+  "audio_original": "",
+  "example_original": "La réalité est différente.",
+  "example_translation": "Реальность другая.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-fait-b363",
+  "original": "fait",
+  "translation": "факт",
+  "transcription": "[fɛ]",
+  "audio_original": "",
+  "example_original": "C’est un fait connu.",
+  "example_translation": "Это известный факт.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-concerner-b364",
+  "original": "concerner",
+  "translation": "касаться (кого-то)",
+  "transcription": "[kɔ̃.sɛʁ.ne]",
+  "audio_original": "",
+  "example_original": "Ce problème ne te concerne pas.",
+  "example_translation": "Эта проблема тебя не касается.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-quant-a-b365",
+  "original": "quant à",
+  "translation": "что касается",
+  "transcription": "[kɑ̃.t‿a]",
+  "audio_original": "",
+  "example_original": "Quant à moi, je reste ici.",
+  "example_translation": "Что касается меня, я остаюсь здесь.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-succes-b366",
+  "original": "succès",
+  "translation": "успех",
+  "transcription": "[syk.sɛ]",
+  "audio_original": "",
+  "example_original": "Le film a beaucoup de succès.",
+  "example_translation": "Фильм имеет большой успех.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "a2-terrain-b367",
+  "original": "terrain",
+  "translation": "участок, площадка",
+  "transcription": "[tɛ.ʁɛ̃]",
+  "audio_original": "",
+  "example_original": "Le terrain de sport est fermé.",
+  "example_translation": "Спортивная площадка закрыта.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-camp-b368",
+  "original": "camp",
+  "translation": "лагерь",
+  "transcription": "[kɑ̃]",
+  "audio_original": "",
+  "example_original": "Nous dormons dans un camp près du lac.",
+  "example_translation": "Мы ночуем в лагере у озера.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-empecher-b369",
+  "original": "empêcher",
+  "translation": "мешать, не давать",
+  "transcription": "[ɑ̃.pɛ.ʃe]",
+  "audio_original": "",
+  "example_original": "Le bruit m’empêche de dormir.",
+  "example_translation": "Шум мешает мне спать.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-permis-b370",
+  "original": "permis",
+  "translation": "разрешение, права (водительские)",
+  "transcription": "[pɛʁ.mi]",
+  "audio_original": "",
+  "example_original": "J’ai mon permis de conduire.",
+  "example_translation": "У меня есть водительские права.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-acces-b371",
+  "original": "accès",
+  "translation": "доступ, вход",
+  "transcription": "[ak.sɛ]",
+  "audio_original": "",
+  "example_original": "L’accès au jardin est gratuit.",
+  "example_translation": "Вход в сад бесплатный.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "key"
+ },
+ {
+  "id": "a1-parfait-b372",
+  "original": "parfait",
+  "translation": "идеальный, прекрасный",
+  "transcription": "[paʁ.fɛ]",
+  "audio_original": "",
+  "example_original": "C’est parfait, merci !",
+  "example_translation": "Прекрасно, спасибо!",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "a2-code-b373",
+  "original": "code",
+  "translation": "код",
+  "transcription": "[kɔd]",
+  "audio_original": "",
+  "example_original": "Quel est le code de la porte ?",
+  "example_translation": "Какой код у двери?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-version-b374",
+  "original": "version",
+  "translation": "версия",
+  "transcription": "[vɛʁ.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "C’est la nouvelle version du jeu.",
+  "example_translation": "Это новая версия игры.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-edition-b375",
+  "original": "édition",
+  "translation": "издание, выпуск",
+  "transcription": "[e.di.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "C’est la première édition du livre.",
+  "example_translation": "Это первое издание книги.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "book"
+ },
+ {
+  "id": "a2-album-b376",
+  "original": "album",
+  "translation": "альбом",
+  "transcription": "[al.bɔm]",
+  "audio_original": "",
+  "example_original": "Son nouvel album sort vendredi.",
+  "example_translation": "Её новый альбом выходит в пятницу.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "listen"
+ },
+ {
+  "id": "a2-episode-b377",
+  "original": "épisode",
+  "translation": "серия, эпизод",
+  "transcription": "[e.pi.zɔd]",
+  "audio_original": "",
+  "example_original": "Tu as vu le dernier épisode ?",
+  "example_translation": "Ты видел последнюю серию?",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-a-travers-b378",
+  "original": "à travers",
+  "translation": "через, сквозь",
+  "transcription": "[a tʁa.vɛʁ]",
+  "audio_original": "",
+  "example_original": "Il marche à travers la forêt.",
+  "example_translation": "Он идёт через лес.",
+  "part_of_speech": "preposition",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "route"
+ },
+ {
+  "id": "b1-principe-b379",
+  "original": "principe",
+  "translation": "принцип",
+  "transcription": "[pʁɛ̃.sip]",
+  "audio_original": "",
+  "example_original": "C’est une question de principe.",
+  "example_translation": "Это вопрос принципа.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-grave-b380",
+  "original": "grave",
+  "translation": "серьёзный, тяжёлый",
+  "transcription": "[ɡʁav]",
+  "audio_original": "",
+  "example_original": "Ce n’est pas grave.",
+  "example_translation": "Ничего страшного.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-energie-b381",
+  "original": "énergie",
+  "translation": "энергия",
+  "transcription": "[e.nɛʁ.ʒi]",
+  "audio_original": "",
+  "example_original": "Les enfants ont beaucoup d’énergie.",
+  "example_translation": "У детей много энергии.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "lamp"
+ },
+ {
+  "id": "a2-naitre-b382",
+  "original": "naître",
+  "translation": "рождаться",
+  "transcription": "[nɛtʁ]",
+  "audio_original": "",
+  "example_original": "Je suis né en mars.",
+  "example_translation": "Я родился в марте.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-divers-b383",
+  "original": "divers",
+  "translation": "разный, различный",
+  "transcription": "[di.vɛʁ]",
+  "audio_original": "",
+  "example_original": "On parle de sujets divers.",
+  "example_translation": "Мы говорим на разные темы.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-profiter-b384",
+  "original": "profiter",
+  "translation": "пользоваться, наслаждаться",
+  "transcription": "[pʁɔ.fi.te]",
+  "audio_original": "",
+  "example_original": "Profite bien de tes vacances !",
+  "example_translation": "Наслаждайся отпуском!",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-paraitre-b385",
+  "original": "paraître",
+  "translation": "казаться; выходить (о книге)",
+  "transcription": "[pa.ʁɛtʁ]",
+  "audio_original": "",
+  "example_original": "Elle paraît fatiguée.",
+  "example_translation": "Она кажется уставшей.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "eye"
+ },
+ {
+  "id": "a2-bande-b386",
+  "original": "bande",
+  "translation": "компания (друзей); полоса, лента",
+  "transcription": "[bɑ̃d]",
+  "audio_original": "",
+  "example_original": "Il sort avec sa bande de copains.",
+  "example_translation": "Он гуляет со своей компанией.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "people"
+ },
+ {
+  "id": "b1-civil-b387",
+  "original": "civil",
+  "translation": "гражданский",
+  "transcription": "[si.vil]",
+  "audio_original": "",
+  "example_original": "Ils ont fait un mariage civil.",
+  "example_translation": "Они расписались в мэрии.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-administration-b388",
+  "original": "administration",
+  "translation": "администрация",
+  "transcription": "[ad.mi.nis.tʁa.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "L’administration est fermée le samedi.",
+  "example_translation": "Администрация закрыта по субботам.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-vol-b389",
+  "original": "vol",
+  "translation": "рейс, полёт; кража",
+  "transcription": "[vɔl]",
+  "audio_original": "",
+  "example_original": "Mon vol part à huit heures.",
+  "example_translation": "Мой рейс вылетает в восемь.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "plane"
+ },
+ {
+  "id": "a2-maitre-b390",
+  "original": "maître",
+  "translation": "хозяин; учитель",
+  "transcription": "[mɛtʁ]",
+  "audio_original": "",
+  "example_original": "Le chien suit son maître.",
+  "example_translation": "Собака идёт за хозяином.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "person"
+ },
+ {
+  "id": "b1-honneur-b391",
+  "original": "honneur",
+  "translation": "честь",
+  "transcription": "[ɔ.nœʁ]",
+  "audio_original": "",
+  "example_original": "C’est un honneur de vous rencontrer.",
+  "example_translation": "Для меня честь познакомиться с вами.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "star"
+ },
+ {
+  "id": "b1-taux-b392",
+  "original": "taux",
+  "translation": "уровень, процент",
+  "transcription": "[to]",
+  "audio_original": "",
+  "example_original": "Le taux de chômage baisse.",
+  "example_translation": "Уровень безработицы снижается.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-tenter-b393",
+  "original": "tenter",
+  "translation": "пытаться; соблазнять",
+  "transcription": "[tɑ̃.te]",
+  "audio_original": "",
+  "example_original": "Je vais tenter ma chance.",
+  "example_translation": "Я попытаю счастья.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-historique-b394",
+  "original": "historique",
+  "translation": "исторический",
+  "transcription": "[is.tɔ.ʁik]",
+  "audio_original": "",
+  "example_original": "Nous visitons le centre historique.",
+  "example_translation": "Мы осматриваем исторический центр.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-religieux-b395",
+  "original": "religieux",
+  "translation": "религиозный",
+  "transcription": "[ʁə.li.ʒjø]",
+  "audio_original": "",
+  "example_original": "Noël est une fête religieuse.",
+  "example_translation": "Рождество — религиозный праздник.",
+  "part_of_speech": "adjective",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-interessant-b396",
+  "original": "intéressant",
+  "translation": "интересный",
+  "transcription": "[ɛ̃.te.ʁɛ.sɑ̃]",
+  "audio_original": "",
+  "example_original": "Ce livre est très intéressant.",
+  "example_translation": "Эта книга очень интересная.",
+  "part_of_speech": "adjective",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a1-chiffre-b397",
+  "original": "chiffre",
+  "translation": "цифра",
+  "transcription": "[ʃifʁ]",
+  "audio_original": "",
+  "example_original": "Écris le chiffre cinq.",
+  "example_translation": "Напиши цифру пять.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-regime-b398",
+  "original": "régime",
+  "translation": "диета; режим",
+  "transcription": "[ʁe.ʒim]",
+  "audio_original": "",
+  "example_original": "Le médecin lui donne un régime sans sel.",
+  "example_translation": "Врач назначил ему бессолевую диету.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-soin-b399",
+  "original": "soin",
+  "translation": "забота, уход",
+  "transcription": "[swɛ̃]",
+  "audio_original": "",
+  "example_original": "Il fait son travail avec soin.",
+  "example_translation": "Он делает работу тщательно.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-traitement-b400",
+  "original": "traitement",
+  "translation": "лечение; обращение",
+  "transcription": "[tʁɛt.mɑ̃]",
+  "audio_original": "",
+  "example_original": "Le traitement dure une semaine.",
+  "example_translation": "Лечение длится неделю.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-cite-b401",
+  "original": "cité",
+  "translation": "город, жилой квартал",
+  "transcription": "[si.te]",
+  "audio_original": "",
+  "example_original": "Carcassonne est une belle cité.",
+  "example_translation": "Каркассон — красивый старинный город.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "house"
+ },
+ {
+  "id": "b1-en-outre-b402",
+  "original": "en outre",
+  "translation": "кроме того",
+  "transcription": "[ɑ̃.n‿utʁ]",
+  "audio_original": "",
+  "example_original": "Il fait froid et, en outre, il pleut.",
+  "example_translation": "Холодно и, кроме того, идёт дождь.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-soutien-b403",
+  "original": "soutien",
+  "translation": "поддержка",
+  "transcription": "[su.tjɛ̃]",
+  "audio_original": "",
+  "example_original": "Merci pour ton soutien.",
+  "example_translation": "Спасибо за поддержку.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-large-b404",
+  "original": "large",
+  "translation": "широкий",
+  "transcription": "[laʁʒ]",
+  "audio_original": "",
+  "example_original": "Cette rue est très large.",
+  "example_translation": "Эта улица очень широкая.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-avance-b405",
+  "original": "avance",
+  "translation": "опережение, запас времени",
+  "transcription": "[a.vɑ̃s]",
+  "audio_original": "",
+  "example_original": "Je suis en avance.",
+  "example_translation": "Я пришёл раньше времени.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "clock"
+ },
+ {
+  "id": "a1-metre-b406",
+  "original": "mètre",
+  "translation": "метр",
+  "transcription": "[mɛtʁ]",
+  "audio_original": "",
+  "example_original": "La piscine fait dix mètres.",
+  "example_translation": "Бассейн длиной десять метров.",
+  "part_of_speech": "noun",
+  "level": "A1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-classique-b407",
+  "original": "classique",
+  "translation": "классический",
+  "transcription": "[kla.sik]",
+  "audio_original": "",
+  "example_original": "J’écoute de la musique classique.",
+  "example_translation": "Я слушаю классическую музыку.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-imposer-b408",
+  "original": "imposer",
+  "translation": "навязывать, вводить",
+  "transcription": "[ɛ̃.po.ze]",
+  "audio_original": "",
+  "example_original": "Il impose ses idées à tout le monde.",
+  "example_translation": "Он навязывает всем свои идеи.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-obliger-b409",
+  "original": "obliger",
+  "translation": "заставлять, обязывать",
+  "transcription": "[ɔ.bli.ʒe]",
+  "audio_original": "",
+  "example_original": "Personne ne t’oblige à venir.",
+  "example_translation": "Никто не заставляет тебя приходить.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-capable-b410",
+  "original": "capable",
+  "translation": "способный",
+  "transcription": "[ka.pabl]",
+  "audio_original": "",
+  "example_original": "Tu es capable de réussir.",
+  "example_translation": "Ты способен добиться успеха.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-education-b411",
+  "original": "éducation",
+  "translation": "образование; воспитание",
+  "transcription": "[e.dy.ka.sjɔ̃]",
+  "audio_original": "",
+  "example_original": "L’éducation est importante.",
+  "example_translation": "Образование важно.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "book"
+ },
+ {
+  "id": "a2-arriere-b412",
+  "original": "arrière",
+  "translation": "задняя часть",
+  "transcription": "[a.ʁjɛʁ]",
+  "audio_original": "",
+  "example_original": "Les enfants sont à l’arrière de la voiture.",
+  "example_translation": "Дети на заднем сиденье машины.",
+  "part_of_speech": "noun",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-carriere-b413",
+  "original": "carrière",
+  "translation": "карьера",
+  "transcription": "[ka.ʁjɛʁ]",
+  "audio_original": "",
+  "example_original": "Elle a fait une belle carrière.",
+  "example_translation": "Она сделала хорошую карьеру.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "work"
+ },
+ {
+  "id": "a2-pareil-b414",
+  "original": "pareil",
+  "translation": "такой же, одинаковый",
+  "transcription": "[pa.ʁɛj]",
+  "audio_original": "",
+  "example_original": "Nos sacs sont pareils.",
+  "example_translation": "Наши сумки одинаковые.",
+  "part_of_speech": "adjective",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "a2-s-inscrire-b415",
+  "original": "s'inscrire",
+  "translation": "записаться, зарегистрироваться",
+  "transcription": "[sɛ̃s.kʁiʁ]",
+  "audio_original": "",
+  "example_original": "Je veux m’inscrire au cours de danse.",
+  "example_translation": "Я хочу записаться на танцы.",
+  "part_of_speech": "verb",
+  "level": "A2",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "write"
+ },
+ {
+  "id": "b1-toutefois-b416",
+  "original": "toutefois",
+  "translation": "однако, тем не менее",
+  "transcription": "[tut.fwa]",
+  "audio_original": "",
+  "example_original": "Il est riche ; toutefois, il vit simplement.",
+  "example_translation": "Он богат, однако живёт просто.",
+  "part_of_speech": "adverb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
+ },
+ {
+  "id": "b1-effectuer-b417",
+  "original": "effectuer",
+  "translation": "выполнять, совершать",
+  "transcription": "[e.fɛk.tɥe]",
+  "audio_original": "",
+  "example_original": "Il effectue un paiement en ligne.",
+  "example_translation": "Он совершает платёж онлайн.",
+  "part_of_speech": "verb",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ],
+  "illustrationType": "work"
+ },
+ {
+  "id": "b1-reference-b418",
+  "original": "référence",
+  "translation": "ссылка; образец",
+  "transcription": "[ʁe.fe.ʁɑ̃s]",
+  "audio_original": "",
+  "example_original": "Ce livre est une référence.",
+  "example_translation": "Эта книга — образец.",
+  "part_of_speech": "noun",
+  "level": "B1",
+  "tags": [
+   "basics",
+   "curated",
+   "common"
+  ]
  }
 ]
